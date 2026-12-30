@@ -1,0 +1,28 @@
+---
+layout: default
+title: 広報紙
+section_page: true
+---
+<section class="section-page">
+  <h2 class="section-banner">広報紙</h2>
+  {% assign issues = site.data.bulletins.issues | where: "published", true | sort: "issued" | reverse %}
+  {% capture rows %}
+    {% for issue in issues %}
+      {% assign pdf = site.static_files | where: 'path', issue.pdf | first %}
+      {% unless pdf.extname == '.pdf' %}{% continue %}{% endunless %}
+      {% assign cover = site.static_files | where: 'path', issue.cover | first %}
+      <a class="section-row pdf-link" href="{{ issue.pdf | relative_url }}">
+        <span class="section-thumb bulletin-cover">
+          {% if cover %}<img src="{{ issue.cover | relative_url }}" alt="" loading="lazy">{% else %}PDF{% endif %}
+        </span>
+        <span>
+          <span class="section-meta">{{ issue.issued | date: "%Y年%-m月" }} <span class="section-badge">PDF</span></span>
+          <strong>{{ issue.title | escape }}　{{ issue.number | escape }}</strong>
+        </span>
+        <span class="section-arrow" aria-hidden="true">›</span>
+      </a>
+    {% endfor %}
+  {% endcapture %}
+  {% assign rows = rows | strip %}
+  {% if rows != empty %}<div class="section-list">{{ rows }}</div>{% else %}<p>準備中です。</p>{% endif %}
+</section>

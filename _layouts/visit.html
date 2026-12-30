@@ -1,0 +1,63 @@
+---
+layout: default
+---
+<article class="section-page section-detail">
+  <div class="visit-nav">
+    <a class="section-back" href="{{ '/pages/visits.html' | relative_url }}">‹ 行政視察一覧へ</a>
+    {% if site.local_examples %}<small>架空の掲載例</small>{% endif %}
+  </div>
+  <header class="visit-info">
+    <b>{{ page.start | date: "%Y年%-m月%-d日" }}{% if page.end and page.start != page.end %}〜{{ page.end | date: "%Y年%-m月%-d日" }}{% endif %}　{{ page.kind | escape }}</b>
+    <h1>{{ page.title | escape }}</h1>
+    <dl>
+      {% for stop in page.stops %}
+      <div><dt>{{ stop.place | escape }}</dt><dd>{{ stop.theme | escape }}</dd></div>
+      {% endfor %}
+    </dl>
+  </header>
+  {% assign reflection = content | strip %}
+  {% if reflection != empty %}
+    <h2 class="section-title">日田市で考えたいこと</h2>
+    {{ content }}
+  {% endif %}
+  {% if page.actions.size > 0 %}
+    <h2 class="section-title">視察直後の行動</h2>
+    {% for action in page.actions %}
+    <div class="visit-action">
+      <strong>{{ action.date | date: "%-m月%-d日" }}　{{ action.title | escape }}</strong>
+      {% if action.text %}<p>{{ action.text | escape }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  {% endif %}
+  {% capture materials %}
+    {% for item in page.materials %}
+      {% assign file = site.static_files | where: 'path', item.url | first %}
+      {% assign scheme = item.url | slice: 0, 8 %}
+      {% unless file or scheme == 'https://' %}{% continue %}{% endunless %}
+      {% assign extension = item.url | split: '?' | first | slice: -4, 4 | downcase %}
+      <a {% if extension == '.pdf' %}class="pdf-link"{% endif %} href="{% if file %}{{ item.url | relative_url }}{% else %}{{ item.url | escape }}{% endif %}">
+        <span class="section-badge">{% if extension == '.pdf' %}PDF{% else %}{{ item.type | default: '資料' | escape }}{% endif %}</span>
+        {{ item.title | escape }}<span aria-hidden="true">›</span>
+      </a>
+    {% endfor %}
+  {% endcapture %}
+  {% assign materials = materials | strip %}
+  {% if materials != empty %}
+    <h2 class="section-title">公開資料</h2>
+    <div class="visit-files">{{ materials }}</div>
+    {% if page.note %}<p class="section-date">{{ page.note | escape }}</p>{% endif %}
+  {% endif %}
+  {% assign costs = page.costs %}
+  {% if costs.size > 0 %}
+    <h2 class="section-title">視察経費</h2>
+    <dl class="visit-costs">
+      {% for cost in costs.items %}
+        {% if cost.amount %}<div><dt>{{ cost.name | escape }}</dt><dd>{{ cost.amount | escape }}円</dd></div>{% endif %}
+      {% endfor %}
+      {% if costs.public_total %}<div class="visit-total"><dt>本人分の公費負担合計</dt><dd>{{ costs.public_total | escape }}円</dd></div>{% endif %}
+      {% if costs.fund %}<div><dt>財源</dt><dd>{{ costs.fund | escape }}</dd></div>{% endif %}
+      {% if costs.personal %}<div><dt>自費負担</dt><dd>{{ costs.personal | escape }}円</dd></div>{% endif %}
+    </dl>
+  {% endif %}
+  <a class="section-back" href="{{ '/pages/visits.html' | relative_url }}">‹ 行政視察一覧へ</a>
+</article>

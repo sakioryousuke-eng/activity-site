@@ -1,0 +1,39 @@
+---
+layout: default
+title: 気になる話
+section_page: true
+---
+<section class="section-page">
+  <h2 class="section-title">気になる話</h2>
+  {% assign topics = site.topics | where: "published", true | sort: "order" %}
+  {% if topics.size > 0 %}
+  <div class="topic-list">
+    {% for topic in topics %}
+    <a class="topic-link" href="{{ topic.url | relative_url }}">
+      <span class="topic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          {% case topic.icon %}
+          {% when 'work' %}
+            <circle cx="7" cy="9" r="3"/><path d="M2 20v-2a5 5 0 0 1 10 0v2zM12 3h10v8h-4l-4 4v-4h-2z"/>
+          {% when 'people' %}
+            <circle cx="12" cy="8" r="3"/><path d="M7 20v-2a5 5 0 0 1 10 0v2zM6 7a3 3 0 1 0 0 6M6 15a4 4 0 0 0-4 4h2M18 7a3 3 0 1 1 0 6m0 2a4 4 0 0 1 4 4h-2"/>
+          {% when 'school' %}
+            <path d="m2 10 10-7 10 7M4 9v12h16V9M2 21h20M10 21v-6h4v6M7 12v3m10-3v3"/><circle cx="12" cy="9" r="1.5"/>
+          {% when 'finance' %}
+            <path d="M3 3v18h19M7 17v-4h3v4m3 0V9h3v8m3 0V6h2M6 9l5-4 3 1 5-4"/>
+          {% when 'gift' %}
+            <path d="M12 12 6 6c-2-4 3-6 6-2 3-4 8-2 6 2zM2 14h4v7H2zM6 15h6a2 2 0 0 1 0 4h-2m4-1 6-4q4-1 2 2l-7 6-9-2"/>
+          {% else %}
+            <path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM9 20h6m-5 3h4"/>
+          {% endcase %}
+        </svg>
+      </span>
+      <span>{{ topic.title | escape }}</span>
+      <span class="section-arrow" aria-hidden="true">›</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>準備中です。</p>
+  {% endif %}
+</section>

@@ -1,0 +1,30 @@
+---
+layout: default
+title: 行政視察
+section_page: true
+---
+<section class="section-page">
+  <h2 class="section-banner">行政視察{% if site.local_examples %}<small>架空の掲載例</small>{% endif %}</h2>
+  <p>現地で学んだことや視察直後の考察・行動を記録し、行程や経費も公開します。</p>
+  {% assign visits = site.visits | where: "published", true | sort: "start" | reverse %}
+  {% if visits.size > 0 %}
+  <div class="section-list">
+    {% for visit in visits %}
+    <a class="section-row" href="{{ visit.url | relative_url }}">
+      {% assign photo = site.static_files | where: 'path', visit.photo | first %}
+      <span class="section-thumb">
+        {% if photo %}<img src="{{ visit.photo | relative_url }}" alt="" loading="lazy">{% else %}視察{% endif %}
+      </span>
+      <span>
+        <span class="section-meta">{{ visit.start | date: "%Y年%-m月" }} <b>{{ visit.kind | escape }}</b></span>
+        <strong>{{ visit.title | escape }}</strong>
+        <span class="visit-places">{{ visit.stops | map: 'place' | join: '・' | escape }}</span>
+      </span>
+      <span class="section-arrow" aria-hidden="true">›</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>準備中です。</p>
+  {% endif %}
+</section>

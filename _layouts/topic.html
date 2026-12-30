@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article class="section-page section-detail">
+  <a class="section-back" href="{{ '/pages/topics.html' | relative_url }}">‹ 気になる話一覧へ</a>
+  <h1 class="section-title">{{ page.title | escape }}</h1>
+  {% if page.updated %}<p class="section-date">更新日 {{ page.updated | date: "%Y年%-m月%-d日" }}</p>{% endif %}
+  {% if page.conclusion %}<p class="topic-conclusion">{{ page.conclusion | escape }}</p>{% endif %}
+  {% for diagram in page.diagrams %}
+    {% assign image = site.static_files | where: 'path', diagram.src | first %}
+    {% if image and diagram.alt != empty and diagram.alt %}
+    <figure class="topic-diagram">
+      <img src="{{ diagram.src | relative_url }}" alt="{{ diagram.alt | escape }}">
+      {% if diagram.caption %}<figcaption>{{ diagram.caption | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  {% endfor %}
+  {{ content }}
+  {% capture references %}
+    {% for reference in page.references %}
+      {% assign file = site.static_files | where: 'path', reference.url | first %}
+      {% assign scheme = reference.url | slice: 0, 8 %}
+      {% if file or scheme == 'https://' %}
+      <li><a {% if file %}href="{{ reference.url | relative_url }}"{% if file.extname == '.pdf' %} class="pdf-link"{% endif %}{% else %}href="{{ reference.url | escape }}"{% endif %}>{{ reference.title | escape }}</a></li>
+      {% elsif reference.title and reference.url == nil %}
+      <li>{{ reference.title | escape }}</li>
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign references = references | strip %}
+  {% if references != empty %}
+    <h2 class="section-title">参考資料</h2>
+    <ul>{{ references }}</ul>
+  {% endif %}
+  <a class="section-back" href="{{ '/pages/topics.html' | relative_url }}">‹ 気になる話一覧へ</a>
+</article>

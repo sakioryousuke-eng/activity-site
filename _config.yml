@@ -12,3 +12,17 @@ kramdown: { input: GFM }
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
+collections:
+  topics:
+    output: true
+    permalink: /pages/topics/:name.html
+  visits:
+    output: true
+    permalink: /pages/visits/:name.html
+
+defaults:
+  - scope: { path: "", type: topics }
+    values: { layout: topic, published: false }
+  - scope: { path: "", type: visits }
+    values: { layout: visit, published: false }

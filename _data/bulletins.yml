@@ -1,0 +1,3 @@
+# 公開を確認した号だけ登録。issued は YYYY-MM-DD、cover と pdf は /assets/ からのパス。
+# 各号の項目は published, issued, title, number, cover, pdf。
+issues: []
