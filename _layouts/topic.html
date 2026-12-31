@@ -4,7 +4,7 @@ layout: default
 <article class="section-page section-detail">
   <a class="section-back" href="{{ '/pages/topics.html' | relative_url }}">‹ 気になる話一覧へ</a>
   <h1 class="section-title">{{ page.title | escape }}</h1>
-  {% if page.updated %}<p class="section-date">更新日 {{ page.updated | date: "%Y年%-m月%-d日" }}</p>{% endif %}
+  {% if page.updated %}<p class="section-date">更新日 {{ page.updated | date: "%Y年%-m月" }}</p>{% endif %}
   {% if page.conclusion %}<p class="topic-conclusion">{{ page.conclusion | escape }}</p>{% endif %}
   {% for diagram in page.diagrams %}
     {% assign image = site.static_files | where: 'path', diagram.src | first %}
