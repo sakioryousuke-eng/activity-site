@@ -24,5 +24,37 @@ section_page: true
     {% endfor %}
   {% endcapture %}
   {% assign rows = rows | strip %}
-  {% if rows != empty %}<div class="section-list">{{ rows }}</div>{% else %}<p>準備中です。</p>{% endif %}
+  {% if rows != empty %}<div class="section-list">{{ rows }}</div>{% endif %}
+  <h3>ひた市議会だより</h3>
+  <p class="section-meta">日田市議会発行。表紙から公式PDFを開けます。</p>
+  <div class="section-list">
+    {% assign council_issues = site.data.council_issues | sort: 'number' | reverse %}
+    {% for issue in council_issues %}
+      {% assign thumb = '/assets/images/council/' | append: issue.number | append: '.jpg' %}
+      <article class="section-row council-issue">
+        <a class="section-thumb bulletin-cover" href="{{ issue.pdf }}" target="_blank" rel="noopener" aria-label="第{{ issue.number }}号の全紙面（PDF・新しいタブ）">
+          <img src="{{ thumb | relative_url }}" alt="" loading="lazy">
+        </a>
+        <div>
+          <span class="section-meta">{{ issue.issued }}発行　 第{{ issue.number }}号{% if issue.page %}<span class="section-badge">崎尾亮介の一般質問</span>{% endif %}</span>
+          <strong>{{ issue.title | escape }}</strong>
+          <div class="council-links">
+            {% if issue.page %}
+              <a href="{{ issue.pdf }}#page={{ issue.page }}" target="_blank" rel="noopener">掲載ページ（{{ issue.page }}頁）</a>
+            {% endif %}
+            <a href="{{ issue.pdf }}" target="_blank" rel="noopener">全紙面（PDF）</a>
+            {% if issue.question %}
+              <a href="{{ '/pages/matrix.html' | relative_url }}#question-{{ issue.question }}">関連する一般質問</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <p class="section-meta">端末によってはPDFの先頭が開きます。その場合は表示のページ番号をご覧ください。</p>
 </section>
+<style>
+  .council-issue > div { grid-column: 2 / -1; }
+  .council-issue .council-links { display:flex; flex-wrap:wrap; gap:0 1em; margin-top:3px; }
+  .council-issue .council-links a { color:#5b1d78; font-size:13px; line-height:2; text-underline-offset:3px; }
+</style>
