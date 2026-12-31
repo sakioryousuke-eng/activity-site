@@ -1,3 +1,58 @@
-# 公開を確認した号だけ登録。issued は YYYY-MM-DD、cover と pdf は /assets/ からのパス。
-# 各号の項目は published, issued, title, number, cover, pdf。
-issues: []
+{
+  "issues": [
+    {
+      "number": 13,
+      "issued": "2026年11月",
+      "title": "もし日田市で大規模な地震が起きたら",
+      "summary": "避難所の備えと地域の防災活動",
+      "pdf": "/assets/pdf/club/vol13.pdf",
+      "cover": "/assets/images/club/vol13.jpg",
+      "published": true
+    },
+    {
+      "number": 12,
+      "issued": "2026年2月",
+      "title": "高齢者世帯のエアコン設置に９割助成",
+      "summary": "熱中症から命を守るための支援",
+      "pdf": "/assets/pdf/club/vol12.pdf",
+      "cover": "/assets/images/club/vol12.jpg",
+      "published": true
+    },
+    {
+      "number": 11,
+      "issued": "2025年8月",
+      "title": "自主財源を増やす必要性",
+      "summary": "学校施設の改修と災害対応に必要な財源",
+      "pdf": "/assets/pdf/club/vol11.pdf",
+      "cover": "/assets/images/club/vol11.jpg",
+      "published": true
+    },
+    {
+      "number": 10,
+      "issued": "2024年9月",
+      "title": "習い事助成金の提案",
+      "summary": "フリースクールの助成事業を広げる提案",
+      "pdf": "/assets/pdf/club/vol10.pdf",
+      "cover": "/assets/images/club/vol10.jpg",
+      "published": true
+    },
+    {
+      "number": 9,
+      "issued": "2024年2月",
+      "title": "山田原畜産施設の臭気問題",
+      "summary": "12月議会で取り上げた地域の課題",
+      "pdf": "/assets/pdf/club/vol9.pdf",
+      "cover": "/assets/images/club/vol9.jpg",
+      "published": true
+    },
+    {
+      "number": 8,
+      "issued": "2023年9月",
+      "title": "子どもたちの安全と教育の地域格差",
+      "summary": "宮城県の震災遺構を訪ねて",
+      "pdf": "/assets/pdf/club/vol8.pdf",
+      "cover": "/assets/images/club/vol8.jpg",
+      "published": true
+    }
+  ]
+}
