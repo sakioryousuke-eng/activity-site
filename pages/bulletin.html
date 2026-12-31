@@ -1,13 +1,13 @@
 ---
 layout: default
-title: 広報紙
+title: 広報
 section_page: true
 ---
 <section class="section-page club">
-  <h2 class="section-banner">広報紙</h2>
+  <h2 class="section-banner">広報</h2>
 
   {% assign issues = site.data.bulletins.issues | where: "published", true | sort: "number" | reverse %}
-  <nav aria-label="広報紙の種類">
+  <nav aria-label="広報の種類">
     <button type="button" aria-pressed="true">すべて</button>
     <button type="button" aria-pressed="false">会派 {{ issues.size }}</button>
     <button type="button" aria-pressed="false">市議会 {{ site.data.council_issues.size }}</button>
