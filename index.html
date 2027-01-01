@@ -1,93 +1,58 @@
 ---
 layout: default
 permalink: /
+home_cover: true
 ---
 
 {% assign latest_post = site.posts | sort: "date" | reverse | first %}
 
-<section class="home-profile" aria-labelledby="home-profile-name">
-  <div class="home-profile__main">
-    <div class="home-profile__mascot" aria-hidden="true">
-      <img src="{{ '/assets/images/site/mascot.png' | relative_url }}" alt="">
-    </div>
-
-    <div class="home-profile__content">
-      <header class="home-profile__heading">
-        <div class="home-profile__identity">
-          <p class="home-profile__eyebrow">PROFILE</p>
-          <h2 id="home-profile-name">崎尾 亮介</h2>
-          <p class="home-profile__role">日田市議会議員</p>
-        </div>
-        <!-- Photo source: Hita City Council official member profile (page ID 0001006). -->
-        <figure class="home-profile__portrait">
-          <img src="{{ '/assets/images/site/sakio-profile.jpg' | relative_url }}" alt="崎尾亮介">
-        </figure>
-      </header>
-
-      {% if latest_post %}
-      <a class="home-profile__latest" href="{{ latest_post.url | relative_url }}" aria-label="最新の活動記録『{{ latest_post.title | escape }}』を開く">
-        <span class="home-profile__latest-label">ACTIVITY LOG / LATEST</span>
-        <time class="home-profile__latest-date" datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%Y.%m.%d" }}</time>
-        <strong class="home-profile__latest-title">{{ latest_post.title }}</strong>
-        <span class="home-profile__latest-action">OPEN RECORD <span aria-hidden="true">→</span></span>
-      </a>
+<section class="profile">
+  <div class="pic"><img src="{{ '/assets/images/site/sakio-profile.jpg' | relative_url }}" alt="崎尾亮介"></div>
+  <div class="story"><div class="tag">活動理念</div><h2>安心・安全を、仕組みにする。</h2><p>安心・安全を前提とした、<wbr>人生を豊かにする教育の実現</p></div>
+  <div class="who"><b>崎尾 亮介</b><span>日田市議会議員</span><span>日田市連合育友会副会長</span><span>三和小学校育友会長</span></div>
+  {% if latest_post %}
+    {% assign original_image = latest_post.images[0] %}
+    {% assign thumbnail = site.data.activity_thumbnails.thumbnails[original_image] | default: original_image %}
+    {% assign category = latest_post.categories[0] %}
+    {% assign intro = latest_post.content | markdownify | strip_html | strip | split: 'http://' | first | split: 'https://' | first | split: 'www.' | first | split: '![' | first | strip %}
+    <a class="home-profile__latest" href="{{ latest_post.url | relative_url }}" aria-label="最新の活動記録『{{ latest_post.title | escape }}』を開く">
+      {% if thumbnail and thumbnail != empty %}
+        <img src="{{ thumbnail | relative_url }}" alt="">
+      {% else %}
+        <span class="activity-symbol" aria-hidden="true">{% if category contains '地域' %}🌳{% elsif category contains '議会' %}🏛{% elsif category contains '行政' %}⚙️{% else %}📄{% endif %}</span>
       {% endif %}
-
-      <section class="home-profile__section" aria-labelledby="home-profile-policy">
-        <h3 id="home-profile-policy">活動理念</h3>
-        <p>「安心・安全」を基本理念に、<br>暮らしに身近な課題に取り組んでいます。</p>
-      </section>
-
-      <div class="home-profile__details">
-        <section class="home-profile__section" aria-labelledby="home-profile-positions">
-          <h3 id="home-profile-positions">主な役職</h3>
-          <ul class="home-profile__positions">
-            <li>日田市議会議員</li>
-            <li>日田市連合育友会副会長</li>
-            <li>三和小学校育友会長</li>
-          </ul>
-        </section>
-
-        <section class="home-profile__section" aria-labelledby="home-profile-priorities">
-          <h3 id="home-profile-priorities">重点課題</h3>
-          <ul class="home-profile__priority-tags">
-            <li><a href="{{ '/pages/priorities/heatstroke-prevention.html' | relative_url }}">熱中症対策</a></li>
-            <li><a href="{{ '/pages/priorities/school-refusal-healthy-development.html' | relative_url }}">不登校・健全育成</a></li>
-            <li><a href="{{ '/pages/priorities/community-healthcare.html' | relative_url }}">地域医療</a></li>
-            <li><a href="{{ '/pages/priorities/disaster-prevention.html' | relative_url }}">防災・避難所環境</a></li>
-          </ul>
-          <a class="home-profile__priority-link" href="{{ '/pages/priorities.html' | relative_url }}">重点課題を見る <span aria-hidden="true">→</span></a>
-        </section>
-      </div>
-
-      <p class="home-profile__contact">📧 <a href="mailto:sakio.ryousuke@gmail.com">sakio.ryousuke@gmail.com</a></p>
-    </div>
-
-    {% if latest_post %}
+      <span class="home-profile__latest-label">最新の活動</span>
+      <time class="home-profile__latest-date" datetime="{{ latest_post.date | date_to_xmlschema }}">{{ latest_post.date | date: "%Y年%-m月" }}</time>
+      <strong class="home-profile__latest-title">{{ latest_post.title | escape }}</strong>
+      <span class="caption">{{ intro | truncate: 80 | escape }}</span>
+      <span class="home-profile__latest-action">活動を見る <span aria-hidden="true">→</span></span>
+    </a>
     <div class="home-profile__latest-sweep" aria-hidden="true"><span>ACTIVITY LOG <b>LATEST</b></span></div>
-    {% endif %}
-  </div>
-
-  <p class="home-profile__message">安心・安全を、仕組みにする。</p>
+  {% endif %}
 </section>
+<div class="paths">
+  <a href="{{ '/pages/topics/work.html' | relative_url }}" class="job"><div class="tag">私が考える議員の仕事</div><h2>議員の仕事は、決めること。</h2><p>誰のために、何をもとに、どう決めるのか。</p><div class="steps"><b>声を聞く</b> ▸ <b>確かめる</b> ▸ <b>判断する</b></div><strong>私の考えを読む　→</strong></a>
+<section class="issues"><div class="tag">重点課題</div><div class="cells">
+  <a style="--ink:#7133a0" href="{{ '/pages/priorities/school-refusal-healthy-development.html' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 5L12 1L23 5L12 10ZM5 9V15L12 18L19 15V9L12 12ZM21 8H23V16H21Z"/></svg>不登校・健全育成</a>
+  <a style="--ink:#bf5c10" href="{{ '/pages/priorities/heatstroke-prevention.html' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10 0H14V4H10ZM10 20H14V24H10ZM0 10H4V14H0ZM20 10H24V14H20ZM3 3H6V6H3ZM18 3H21V6H18ZM3 18H6V21H3ZM18 18H21V21H18ZM9 6H15V8H18V16H15V18H9V16H6V8H9Z"/></svg>熱中症対策</a>
+  <a style="--ink:#347548" href="{{ '/pages/priorities/community-healthcare.html' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 2H16V8H22V16H16V22H8V16H2V8H8Z"/></svg>地域医療</a>
+  <a style="--ink:#325da0" href="{{ '/pages/priorities/disaster-prevention.html' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 4L12 1L22 4V12L19 18L12 23L5 18L2 12ZM6 11L11 16L18 8L16 6L11 12L8 9Z"/></svg>防災・避難所環境</a></div></section></div>
 
 <style>
-.home-profile{--profile-purple:#4d176e;--profile-purple-dark:#321047;--profile-lime:#a1cf2a;--profile-orange:#ef7d1a;position:relative;overflow:hidden;border:2px solid var(--profile-purple-dark);border-radius:18px;background-color:#fffdf7;background-image:linear-gradient(rgba(77,23,110,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(77,23,110,.026) 1px,transparent 1px),linear-gradient(135deg,rgba(247,240,250,.92),rgba(255,253,247,.96) 58%,rgba(244,247,232,.74));background-size:28px 28px,28px 28px,100% 100%;box-shadow:0 10px 24px rgba(50,16,71,.13)}
-.home-profile::before{position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--profile-lime) 0 72%,var(--profile-orange) 72% 82%,var(--profile-purple) 82%);content:"";z-index:2}
-.home-profile__main{position:relative;display:grid;grid-template-columns:minmax(0,35%) minmax(0,65%);min-height:520px}
-.home-profile__main::before{position:absolute;inset:0 auto 0 15%;width:48%;background:linear-gradient(145deg,rgba(115,63,145,.16),rgba(182,151,199,.08));clip-path:polygon(0 0,62% 0,100% 100%,28% 100%);content:"";pointer-events:none}
-.home-profile__mascot{position:relative;z-index:1;display:flex;min-width:0;align-items:center;justify-content:center;overflow:hidden;padding:1.5rem;background:linear-gradient(145deg,rgba(218,195,231,.88),rgba(241,232,246,.78) 54%,rgba(255,249,238,.64) 54%);line-height:0}
-.home-profile__mascot::before{position:absolute;width:min(78%,270px);aspect-ratio:1;border:1px solid rgba(77,23,110,.16);border-radius:50%;background:radial-gradient(circle,rgba(161,207,42,.12) 0 2px,transparent 3px 46%,rgba(77,23,110,.08) 47% 48%,transparent 49%),conic-gradient(from 12deg,transparent 0 17%,rgba(239,125,26,.15) 17% 18%,transparent 18% 49%,rgba(161,207,42,.18) 49% 50%,transparent 50%);box-shadow:0 0 0 18px rgba(77,23,110,.025),0 0 0 38px rgba(77,23,110,.018);content:""}
-.home-profile__mascot::after{position:absolute;width:min(86%,295px);height:62%;border-right:1px solid rgba(161,207,42,.35);border-bottom:1px solid rgba(239,125,26,.25);clip-path:polygon(0 0,88% 0,100% 12%,100% 100%,12% 100%,0 88%);content:""}
-.home-profile__mascot img{position:relative;z-index:1;display:block;width:100%;height:100%;max-height:400px;object-fit:contain;object-position:center;image-rendering:pixelated;filter:drop-shadow(0 8px 8px rgba(50,16,71,.14))}
-.home-profile__content{position:relative;z-index:1;min-width:0;padding:2rem 2.2rem 1.6rem;border-left:1px solid rgba(77,23,110,.22);background:linear-gradient(180deg,rgba(231,217,240,.82) 0 29%,rgba(255,251,241,.9) 29% 57%,rgba(238,229,243,.82) 57% 91%,rgba(255,249,236,.86) 91%)}
-.home-profile__heading{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:1rem;align-items:center;margin:-.5rem -.65rem 0;padding:.5rem .65rem 1rem;border-bottom:1px solid rgba(77,23,110,.2);background:linear-gradient(105deg,rgba(255,255,255,.32),rgba(199,172,214,.24) 72%,transparent 72%)}
-.home-profile__identity{min-width:0}
-.home-profile__eyebrow{margin:0 0 .35rem;color:#527700;font-size:.78rem;font-weight:900;letter-spacing:.18em}
-.home-profile__heading h2{margin:0;color:var(--profile-purple);font-size:clamp(2rem,4.7vw,3rem);line-height:1.12;letter-spacing:.06em}
-.home-profile__role{display:inline-block;margin:.55rem 0 0;padding:.28rem .75rem;border-left:4px solid var(--profile-orange);background:#f7f0fa;color:var(--profile-purple-dark);font-weight:800}
-.home-profile__portrait{position:relative;overflow:hidden;width:calc(100% - 6px);margin:0;padding:4px;justify-self:start;background:linear-gradient(145deg,var(--profile-lime) 0 16%,var(--profile-purple-dark) 16% 83%,var(--profile-orange) 83%);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);filter:drop-shadow(0 5px 6px rgba(50,16,71,.18));line-height:0}
-.home-profile__portrait img{display:block;width:100%;height:auto;aspect-ratio:4/4.8;border:2px solid #fffdf7;object-fit:cover;object-position:54% top;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);filter:brightness(1.14) contrast(.97) saturate(.98);transform:scale(1.075) translate(3px,-2px);transform-origin:center top}
+.book .profile{row-gap:16px;padding-bottom:16px}
+.profile .home-profile__latest{grid-column:1/-1;margin:0;padding:8px 18px 8px 8px;grid-template-columns:106px minmax(0,1fr) auto;grid-template-areas:"pic label date" "pic title action" "pic desc action";gap:1px 16px;align-items:center;animation:home-latest-reveal .22s ease-out 1.78s both}
+.home-profile__latest img{grid-area:pic;width:100%;height:78px;object-fit:cover;border-radius:4px;border:1px solid #efdcff70}
+.profile .home-profile__latest-label{letter-spacing:.06em;color:#d6f68b;font-size:13px}
+.profile .home-profile__latest-title{font-size:19px;color:white;line-height:1.35}
+.profile .home-profile__latest-date,.profile .home-profile__latest-action{font-size:13px;letter-spacing:0}
+.caption{grid-area:desc;color:#f6eaff;font-size:13px;line-height:1.5}
+@media(max-width:700px){.profile .home-profile__latest{grid-template-columns:80px minmax(0,1fr) auto;grid-template-areas:"pic label date" "pic title action" "pic desc desc";gap:2px 10px;padding:7px 10px 7px 7px}
+.profile .home-profile__latest img{height:72px}
+.profile .home-profile__latest-title{font-size:16px}
+.profile .home-profile__latest-action,.profile .home-profile__latest-date,.profile .home-profile__latest-label{font-size:11px}
+.caption{font-size:12px}
+.book .profile{row-gap:10px;padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.profile .home-profile__latest{animation:none}}
 .home-profile__latest{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"label date" "title action";gap:.28rem .8rem;min-height:74px;box-sizing:border-box;align-items:center;margin:.85rem 0 .15rem;padding:.68rem .9rem .62rem;overflow:hidden;border:1px solid rgba(161,207,42,.62);background:linear-gradient(112deg,var(--profile-purple-dark) 0 68%,#171119 68% 76%,var(--profile-purple) 76% 100%);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px rgba(12,10,15,.38),0 4px 10px rgba(50,16,71,.14);color:#fff9e9;text-decoration:none;animation:home-latest-reveal .22s ease-out 1.78s both;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
 .home-profile__latest::before{position:absolute;left:0;bottom:0;width:43%;height:2px;background:var(--profile-orange);content:""}
 .home-profile__latest::after{position:absolute;right:8px;top:8px;width:7px;height:7px;border-top:2px solid var(--profile-lime);border-right:2px solid var(--profile-lime);content:""}
@@ -99,27 +64,87 @@ permalink: /
 .home-profile__latest:hover{border-color:#c0e55d;box-shadow:inset 0 0 0 1px rgba(112,76,132,.56),0 5px 12px rgba(50,16,71,.2);transform:translateY(-1px)}
 .home-profile__latest:focus-visible{outline:2px solid var(--profile-orange);outline-offset:2px}
 .home-profile__latest-sweep{--latest-sweep-y:-32px;position:absolute;z-index:5;top:31%;left:0;width:62%;height:46px;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;border-top:1px solid var(--profile-orange);border-bottom:1px solid rgba(161,207,42,.72);background:linear-gradient(104deg,transparent 0 5%,var(--profile-purple-dark) 5% 72%,rgba(12,10,15,.94) 72% 80%,var(--profile-purple) 80% 88%,var(--profile-orange) 88% 92%,transparent 92%);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);opacity:0;transform:translate3d(-135%,12px,0) rotate(-5deg);animation:home-latest-sweep 1.6s cubic-bezier(.35,.05,.45,1) .4s 1 both}
-.home-profile__latest-sweep span{color:var(--profile-orange);font-size:.78rem;font-weight:900;letter-spacing:.16em;white-space:nowrap}.home-profile__latest-sweep b{margin-left:.55rem;color:#fff9e9;font-weight:900}
+.home-profile__latest-sweep span{color:var(--profile-orange);font-size:.78rem;font-weight:900;letter-spacing:.16em;white-space:nowrap}
+.home-profile__latest-sweep b{margin-left:.55rem;color:#fff9e9;font-weight:900}
 @keyframes home-latest-sweep{0%{opacity:0;transform:translate3d(-135%,12px,0) rotate(-5deg)}10%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate3d(250%,var(--latest-sweep-y),0) rotate(-5deg)}}
 @keyframes home-latest-reveal{from{opacity:0}to{opacity:1}}
-.home-profile__section{min-width:0}.home-profile__section h3{display:flex;align-items:center;gap:.45rem;margin:1rem 0 .45rem;color:var(--profile-purple);font-size:.92rem}.home-profile__section h3::before{width:16px;height:3px;background:linear-gradient(90deg,var(--profile-lime) 0 65%,var(--profile-orange) 65%);content:""}.home-profile__section p{margin:0;line-height:1.75}
-.home-profile__details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem}
-.home-profile__details>.home-profile__section{margin-top:.85rem;padding:.1rem .75rem .75rem;border-top:1px solid rgba(77,23,110,.2);background:linear-gradient(135deg,rgba(255,252,244,.7),rgba(230,216,238,.5) 70%)}
-.home-profile__details>.home-profile__section:nth-child(2){border-right:1px solid rgba(77,23,110,.1);border-bottom:1px solid rgba(77,23,110,.1);background:linear-gradient(135deg,rgba(222,204,232,.78),rgba(247,241,238,.58))}
-.home-profile__details>.home-profile__section h3{margin-top:.65rem}
-.home-profile__positions{margin:0;padding-left:1.3rem;line-height:1.8}
-.home-profile__priority-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:0;padding:0;list-style:none}
-.home-profile__priority-tags li{min-width:0}
-.home-profile__priority-tags a{display:flex;width:100%;min-height:38px;box-sizing:border-box;align-items:center;padding:.38rem .5rem;border:1px solid #d8c8df;border-left:3px solid var(--profile-lime);border-radius:7px;background:#fbf8fc;color:var(--profile-purple-dark);font-size:.78rem;font-weight:700;line-height:1.35;text-decoration:none;transition:border-color .15s ease,background-color .15s ease,transform .15s ease}
-.home-profile__priority-tags li:nth-child(2n) a{border-left-color:var(--profile-orange)}
-.home-profile__priority-tags a:hover{border-color:#b99ac8;background:#f7f0fa;transform:translateY(-1px)}
-.home-profile__priority-tags a:focus-visible{outline:2px solid var(--profile-orange);outline-offset:2px}
-.home-profile__priority-link{display:inline-block;margin-top:.6rem;color:var(--profile-purple);font-size:.85rem;font-weight:800;text-decoration:none;border-bottom:1px solid #b99ac8}
-.home-profile__priority-link:hover,.home-profile__priority-link:focus-visible{color:#702a92;border-color:var(--profile-orange)}
-.home-profile__contact{margin:1.15rem 0 0;overflow-wrap:anywhere}.home-profile__contact a{color:var(--profile-purple);font-weight:700}
-.home-profile__message{position:relative;margin:0;padding:.8rem 1.2rem;border-top:3px solid var(--profile-lime);background:var(--profile-purple-dark);color:#fff;font-size:clamp(1rem,2.6vw,1.25rem);font-weight:900;letter-spacing:.08em;text-align:center}
-.home-profile__message::after{position:absolute;right:1.2rem;bottom:0;width:70px;height:8px;background:linear-gradient(105deg,transparent 0 18%,var(--profile-orange) 19% 48%,transparent 49% 57%,var(--profile-lime) 58%);content:""}
-@media(max-width:700px){.home-profile{background-size:22px 22px,22px 22px,100% 100%}.home-profile__main{grid-template-columns:1fr}.home-profile__main::before{inset:18% -18% auto auto;width:92%;height:34%;opacity:.55}.home-profile__mascot{height:185px;padding:.65rem 1.25rem .2rem}.home-profile__mascot::before{width:155px}.home-profile__mascot::after{width:185px;height:76%}.home-profile__mascot img{max-height:170px}.home-profile__content{padding:1.15rem 1rem 1.2rem;border-top:1px solid #ddcfe4;border-left:0;background:linear-gradient(180deg,rgba(231,217,240,.84) 0 19%,rgba(255,251,241,.92) 19% 48%,rgba(238,229,243,.84) 48% 91%,rgba(255,249,236,.88) 91%)}.home-profile__heading{grid-template-columns:minmax(0,1fr) clamp(92px,27vw,112px);gap:.7rem;margin:-.25rem -.3rem 0;padding:.25rem .3rem .8rem}.home-profile__heading h2{font-size:clamp(1.65rem,8vw,2rem);letter-spacing:.02em;white-space:nowrap}.home-profile__portrait{transform:translateX(-13px)}.home-profile__portrait img{aspect-ratio:4/4.72}.home-profile__latest{grid-template-columns:minmax(0,1fr) max-content;gap:.25rem .55rem;min-height:76px;margin-top:.7rem;padding:.58rem .7rem .55rem}.home-profile__latest-label{font-size:.62rem;letter-spacing:.1em}.home-profile__latest-date{font-size:.65rem}.home-profile__latest-title{font-size:.86rem}.home-profile__latest-action{font-size:.6rem}.home-profile__latest-sweep{--latest-sweep-y:105px;top:14%;width:78%;height:38px}.home-profile__latest-sweep span{font-size:.64rem;letter-spacing:.1em}.home-profile__role{padding:.26rem .45rem;font-size:.88rem}.home-profile__details{grid-template-columns:1fr;gap:0}.home-profile__details>.home-profile__section{margin-top:.6rem;padding-right:.55rem;padding-left:.55rem}.home-profile__section h3{margin:.85rem 0 .35rem}.home-profile__priority-tags a{min-height:44px;font-size:.75rem}.home-profile__message{padding:.75rem 2.2rem .75rem .8rem;letter-spacing:.03em}}
-@media(max-width:330px){.home-profile__heading{grid-template-columns:minmax(0,1fr) 84px;gap:.5rem}.home-profile__heading h2{font-size:1.48rem}.home-profile__portrait{transform:translateX(-12px)}.home-profile__role{font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){.home-profile__latest{animation:none}.home-profile__latest-sweep{display:none}}
+@media(max-width:700px){.home-profile__latest{grid-template-columns:minmax(0,1fr) max-content;gap:.25rem .55rem;min-height:76px;margin-top:.7rem;padding:.58rem .7rem .55rem}
+.home-profile__latest-label{font-size:.62rem;letter-spacing:.1em}
+.home-profile__latest-date{font-size:.65rem}
+.home-profile__latest-title{font-size:.86rem}
+.home-profile__latest-action{font-size:.6rem}
+.home-profile__latest-sweep{--latest-sweep-y:105px;top:14%;width:78%;height:38px}
+.home-profile__latest-sweep span{font-size:.64rem;letter-spacing:.1em}}
+
+body{background:#f7f6fb;color:#341d46;font-family:"Yu Gothic",Meiryo,sans-serif;margin:0}
+body .site-header{background:none;padding:0;margin:0}
+.cover,.book,body .nav-panel{width:min(980px,calc(100% - 24px));margin:16px auto}
+.cover{position:relative;display:flex;overflow:hidden;align-items:center;height:clamp(115px,17.9vw,176px);border-radius:14px;background:radial-gradient(#6b298718 1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(110deg,#fffcf4,#f3eafa);box-shadow:0 3px #34174d,0 5px 15px #29173714}
+.logo{display:flex;align-items:center;gap:1.1vw;padding-left:2%;z-index:1}
+.logo img{width:clamp(64px,10vw,101px);filter:drop-shadow(0 4px 0 #4b1a691d)}
+.logo h1{font-size:clamp(24px,4.5vw,47px);color:#32153f;letter-spacing:-.065em;font-weight:900;margin:0;line-height:1.3}
+.logo em{color:#865297;font-style:normal}
+.logo p{font-size:clamp(12px,1.6vw,17px);color:#3d214d;margin:7px 0 0;font-weight:bold}
+.logo b{font-size:1.17em}
+.ukai{position:absolute;right:0;height:100%;width:51%;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);background:#432162 url("{{ '/assets/images/community/saki-front.webp' | relative_url }}") 25% 44% / 100% auto no-repeat}
+.cover:after{content:'';position:absolute;left:51%;height:120%;width:6px;transform:skew(-14deg);background:linear-gradient(#99c835 58%,#f38a1b 58% 80%,#622981 80%)}
+.book{--profile-purple-dark:#321047;--profile-purple:#4d176e;--profile-lime:#a1cf2a;--profile-orange:#ef7d1a;margin:22px auto 34px;line-height:1.65}
+.book a{text-decoration:none}
+.book .profile,.issues,.book .job{box-shadow:0 3px 0 #ded6e6;border-radius:13px;border:1px solid #d7cbe1;padding:22px;background:white}
+.book .profile{display:grid;grid-template-columns:116px 1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(112deg,#eee4f5 14%,#fff 14.1%,#fffcf6)}
+.profile:before{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#a4d538 65%,#f88724 65% 85%,#532071 85%)}
+.pic{padding:3px;background:linear-gradient(135deg,#a7ce41 19%,#422060 19% 81%,#f79424 81%);clip-path:polygon(12% 0,100% 0,100% 90%,88% 100%,0 100%,0 10%)}
+.pic img{width:100%;display:block;clip-path:inherit}
+.book h2,.book p{margin:6px 0;line-height:1.55}
+.book .story h2{font-size:clamp(20px,2.6vw,32px);letter-spacing:-.045em;color:#321642}
+.story p{font-size:16px;font-weight:bold;text-wrap:balance}
+.tag{display:flex;align-items:center;gap:8px;color:#602983;font-weight:bold;font-size:15px}
+.tag:before{content:'';display:block;height:5px;width:20px;background:linear-gradient(90deg,#9bc62a 70%,#ef861f 70%)}
+.who{display:grid;border-left:1px dashed #c8b7d4;padding:0 18px 0 24px;gap:3px;font-size:14px}
+.who b{font-size:21px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.book .job{background:linear-gradient(120deg,#35144e,#542078);color:white;position:relative;overflow:hidden;box-shadow:inset 0 0 0 3px #451963,inset 0 0 0 4px #9264af,0 3px 0 #261037}
+.job:after{content:'';position:absolute;bottom:0;right:0;width:76px;height:50px;background:radial-gradient(#ffffff38 1px,transparent 2px) 0 0/8px 8px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.job .tag{color:#d1f382}
+.book .job h2{font-size:clamp(18px,2.2vw,24px);color:white}
+.book .job p{color:#fff;font-size:14px}
+.steps{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#caf263;margin:14px 0}
+.steps b{font-size:14px;flex:1;text-align:center;color:white;background:#ffffff10;border:1px solid #9572a9;padding:6px 0;border-radius:5px}
+.job strong{font-size:14px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;margin-top:12px}
+.issues{display:flex;flex-direction:column}
+.cells a{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:bold;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,white);border-radius:7px;border-bottom:3px solid var(--ink);padding:10px;justify-content:center}
+.cells svg{width:25px;flex:none}
+.book a:hover{filter:brightness(1.12)}
+@media(max-width:850px){.paths{grid-template-columns:1fr}
+.book .profile{grid-template-columns:95px 1fr;gap:14px}
+.who{grid-column:1/-1;display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;border:0;border-top:1px dashed #c9b8d4;padding:8px 0 0}
+.who b{font-size:16px}
+.ukai{background-size:auto 310%;background-position:20% 37%}}
+@media(max-width:600px){.cover{height:112px;margin-top:10px}
+.logo{gap:4px;padding-left:1%}
+.logo img{width:15vw}
+.logo h1{font-size:5.15vw}
+.logo p{font-size:2.6vw}
+.ukai{width:42%;background-position:17% 37%}
+.cover:after{left:59%;width:4px;transform:skew(-7deg)}
+.book .profile{grid-template-columns:74px 1fr;padding:15px 12px;gap:12px}
+.book .story h2{font-size:4.12vw}
+.story p{font-size:13px}
+.who{font-size:12px}
+.who span:first-of-type{flex:1 0 50%}
+.book .job,.issues{padding:16px}
+.tag{font-size:13px}
+.paths{gap:13px;margin:14px 0}
+.cells a{flex-direction:column;font-size:12px;gap:4px;padding:9px 0}
+.book .job p{font-size:13px}
+.steps b{font-size:12px}
+.book{margin-top:16px}
+.book .job h2{font-size:5vw}}
+
+.who span{white-space:nowrap}
+.activity-symbol{grid-area:pic;display:grid;place-items:center;font-size:32px;height:72px;background:#ffffff15;border-radius:4px}
+.home-profile__latest-title,.caption{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.home-profile__latest:focus-visible{animation:none}
+@media(prefers-reduced-motion:reduce){.home-profile__latest-sweep{display:none}}
 </style>

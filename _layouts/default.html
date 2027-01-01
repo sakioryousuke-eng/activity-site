@@ -601,6 +601,14 @@
 
   <header class="site-header">
 
+    {% if page.home_cover %}
+    <div class="cover"><div class="logo">
+        <img src="{{ '/assets/images/site/mascot.png' | relative_url }}" alt="">
+        <div><h1>日田市の<em>さき</em>を。</h1><p>日田市議会議員　<b>崎尾亮介</b></p></div>
+      </div>
+      <div class="ukai" role="img" aria-label="三隈川の鵜飼と日田温泉街を描いたドット絵"></div>
+    </div>
+    {% else %}
     <div class="site-hero">
       <div class="site-hero-inner">
 
@@ -625,6 +633,7 @@
 
       </div>
     </div>
+    {% endif %}
 
     {%- comment -%}
       ページURLから /index.html を除いて、
@@ -742,7 +751,7 @@
 
   </header>
 
-  <main class="site-main">
+  <main class="{% if page.home_cover %}book{% else %}site-main{% endif %}">
     {{ content }}
   </main>
 
