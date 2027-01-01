@@ -285,6 +285,15 @@ rows:
       promise_url: "/pages/promises/school-outside-support.html#policy-log-heading"
     related: []
 
+  - category: "教育"
+    sakio:
+      month: "2026-12"
+      session: "令和8年12月定例会"
+      text: "教育環境整備の考えについて"
+      pdf: "/assets/pdf/education-202612.pdf"
+      minutes_pdf: "/assets/pdf/education-202612-minutes.pdf"
+    related: []
+
 
 
 
@@ -427,6 +436,15 @@ rows:
       text: "宿泊税導入で生じる日田市の課題"
       pdf: "/assets/pdf/tax-202506.pdf"
       minutes_pdf: "/assets/pdf/tax-202506-minutes.pdf"
+    related: []
+
+  - category: "観光"
+    sakio:
+      month: "2026-12"
+      session: "令和8年12月定例会"
+      text: "市内飲食事業者とガストロノミーツーリズムの関係について"
+      pdf: "/assets/pdf/gastronomy-202612.pdf"
+      minutes_pdf: "/assets/pdf/gastronomy-202612-minutes.pdf"
     related: []
 
   # === その他 ===
