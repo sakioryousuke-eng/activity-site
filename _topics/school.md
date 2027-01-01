@@ -22,3 +22,7 @@ references:
   - title: 日田市「学校施設長寿命化計画」
     url: https://www.city.hita.oita.jp/uploaded/attachment/9500.pdf#page=13
 ---
+
+## 関連活動
+
+[議員間討議｜学校規模適正化について（2026年12月）]({{ '/pages/discussion-school.html' | relative_url }})
