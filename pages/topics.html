@@ -2,38 +2,82 @@
 layout: default
 title: 気になる話
 section_page: true
+summaries:
+  work: 市民の声を聞き、調べ、議会で賛否を決めるまで。
+  seats: 現時点で20人が妥当と考える理由と、委員会審査への影響。
+  school: 統合を進めながら、地域の特色ある学校を残す考え方。
+  finance: 財政の健全化と、子どもたちのために必要な投資の両立。
+  furusato: 市税と寄附がそれぞれ1億円増えた場合の、使える財源の違い。
 ---
-<section class="section-page">
-  <h2 class="section-title">気になる話</h2>
+<section class="topics-index">
+  <header>
+    <h1>気になる話</h1>
+    <span>日田市の課題と、私の考え</span>
+  </header>
   {% assign topics = site.topics | where: "published", true | sort: "order" %}
-  {% if topics.size > 0 %}
-  <div class="topic-list">
-    {% for topic in topics %}
-    <a class="topic-link" href="{{ topic.url | relative_url }}">
-      <span class="topic-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-          {% case topic.icon %}
-          {% when 'work' %}
-            <circle cx="7" cy="9" r="3"/><path d="M2 20v-2a5 5 0 0 1 10 0v2zM12 3h10v8h-4l-4 4v-4h-2z"/>
-          {% when 'people' %}
-            <circle cx="12" cy="8" r="3"/><path d="M7 20v-2a5 5 0 0 1 10 0v2zM6 7a3 3 0 1 0 0 6M6 15a4 4 0 0 0-4 4h2M18 7a3 3 0 1 1 0 6m0 2a4 4 0 0 1 4 4h-2"/>
-          {% when 'school' %}
-            <path d="m2 10 10-7 10 7M4 9v12h16V9M2 21h20M10 21v-6h4v6M7 12v3m10-3v3"/><circle cx="12" cy="9" r="1.5"/>
-          {% when 'finance' %}
-            <path d="M3 3v18h19M7 17v-4h3v4m3 0V9h3v8m3 0V6h2M6 9l5-4 3 1 5-4"/>
-          {% when 'gift' %}
-            <path d="M12 12 6 6c-2-4 3-6 6-2 3-4 8-2 6 2zM2 14h4v7H2zM6 15h6a2 2 0 0 1 0 4h-2m4-1 6-4q4-1 2 2l-7 6-9-2"/>
-          {% else %}
-            <path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM9 20h6m-5 3h4"/>
-          {% endcase %}
-        </svg>
-      </span>
-      <span>{{ topic.title | escape }}</span>
-      <span class="section-arrow" aria-hidden="true">›</span>
-    </a>
+  {% for topic in topics %}
+    {% assign summary = page.summaries[topic.slug] %}
+    {% assign count = 0 %}
+    {% assign cover = nil %}
+    {% for diagram in topic.diagrams %}
+      {% assign image = site.static_files | where: 'path', diagram.src | first %}
+      {% if image and diagram.alt != empty and diagram.alt %}
+        {% if count == 0 %}{% assign cover = diagram.src %}{% endif %}
+        {% assign count = count | plus: 1 %}
+      {% endif %}
     {% endfor %}
-  </div>
+    <a class="topics-entry{% unless cover %} topics-entry--text{% endunless %}" href="{{ topic.url | relative_url }}">
+      {% if cover %}<img src="{{ cover | relative_url }}" alt="">{% endif %}
+      <div>
+        {% if count > 0 %}<small>図解 {{ count }}枚</small>{% endif %}
+        <h2>{{ topic.title | escape }}</h2>
+        {% if summary and summary != empty %}<p>{{ summary | escape }}</p>{% endif %}
+      </div>
+      <b aria-hidden="true">›</b>
+    </a>
   {% else %}
-  <p>準備中です。</p>
-  {% endif %}
+    <p>準備中です。</p>
+  {% endfor %}
 </section>
+
+<style>
+.topics-index {color:#321642;line-height:1.75;line-break:strict;overflow-wrap:anywhere}
+.topics-index header,.topics-entry {
+  border:1px solid #d7cbe1;border-radius:13px;box-shadow:0 3px #ded6e6;
+}
+.topics-index header {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+  position:relative;overflow:hidden;padding:18px 24px;
+  background:linear-gradient(112deg,#eee4f5 14%,white 14.1%,#fffcf6);
+}
+.topics-index header::before {
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,#a4d538 65%,#f88724 65% 85%,#532071 85%);
+}
+.topics-index h1 {font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;line-height:1.4;margin:6px 0}
+.topics-index header span {font-size:14px;font-weight:bold}
+.topics-entry {
+  display:grid;grid-template-columns:168px minmax(0,1fr) 30px;gap:22px;align-items:center;
+  background:white;padding:16px 22px;margin:15px 0;color:inherit;text-decoration:none;
+}
+.topics-entry:hover,.topics-entry:focus-visible {transform:translateY(-2px);border-color:#642e80}
+.topics-entry img {width:100%;height:110px;object-fit:contain}
+.topics-entry h2 {font-size:23px;line-height:1.45;margin:6px 0;text-wrap:balance}
+.topics-entry p {margin:0;font-size:16px;line-height:1.65}
+.topics-entry small {
+  display:inline-block;background:linear-gradient(112deg,#4d176e 81%,#9dcc31 81% 88%,#f8841f 88%);
+  clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding:3px 24px 3px 10px;color:white;font-weight:bold;font-size:12px;
+}
+.topics-entry b {color:#72388d;font-size:30px}
+.topics-entry--text div {grid-column:1 / 3}
+@media(max-width:650px){
+  .topics-index header {padding:14px 16px}
+  .topics-index header span {font-size:12px}
+  .topics-entry {grid-template-columns:29% minmax(0,1fr) 9px;gap:9px;padding:13px 10px}
+  .topics-entry img {height:auto}
+  .topics-entry h2 {font-size:clamp(15px,4.3vw,19px);letter-spacing:-.045em}
+  .topics-entry p {font-size:14px}
+  .topics-entry b {font-size:21px}
+  .topics-entry small {font-size:11px}
+}
+</style>
