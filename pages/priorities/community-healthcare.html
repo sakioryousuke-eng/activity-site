@@ -4,15 +4,19 @@ title: 地域医療を守る
 ---
 
 {% assign priority_meta = site.data.priorities.priorities | where: "slug", "community-healthcare" | first %}
-<article class="healthcare-detail">
-  <header class="healthcare-detail__hero">
-    <div class="healthcare-detail__meta"><span class="healthcare-detail__status">進展あり</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
-    <h1>地域医療を守る</h1>
-    <p class="healthcare-detail__subtitle">西部医療圏に必要な医療を、これからも残すために。</p>
-    <div class="healthcare-detail__mascot" aria-hidden="true">
-      <img src="{{ '/assets/images/priorities/healthcare-mascot.png' | relative_url }}" alt="">
+<article class="pr-detail healthcare-detail">
+  <nav class="pr-crumb" aria-label="パンくずリスト"><a href="{{ '/pages/priorities.html' | relative_url }}">重点課題</a><span aria-hidden="true">›</span>{{ priority_meta.title }}</nav>
+  <header class="pr-panel">
+    <div>
+      <div class="pr-line"><b>重点 03</b></div>
+      <h1>地域医療を守る</h1>
+      <div class="pr-meta"><span class="healthcare-detail__status">進展あり</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
     </div>
-    <nav class="healthcare-detail__jump-nav" aria-label="地域医療の4つの章">
+    <img src="{{ '/assets/images/priorities/healthcare-mascot.png' | relative_url }}" alt="">
+  </header>
+  <div>
+    <h2 class="pr-sub">4つのテーマ</h2>
+    <nav class="pr-tiles" aria-label="地域医療の4つの章">
       <a href="#essential-care" aria-label="なくせない医療を守るへ移動">
         <img src="{{ '/assets/images/priorities/healthcare-essential-care.png' | relative_url }}" alt="なくせない医療を守る">
       </a>
@@ -26,10 +30,11 @@ title: 地域医療を守る
         <img src="{{ '/assets/images/priorities/healthcare-disaster-readiness.png' | relative_url }}" alt="もしもにそなえた安心・安全のために">
       </a>
     </nav>
-  </header>
+  </div>
+  <div class="pr-quote"><b>私の考え</b><p>西部医療圏に必要な医療を、これからも残すために。</p></div>
 
   <section class="healthcare-detail__section" id="essential-care" aria-labelledby="essential-care-heading">
-    <p class="healthcare-detail__eyebrow">① 地域に欠かせない医療機能</p>
+    <p class="healthcare-detail__eyebrow"><b class="pr-num">01</b> 地域に欠かせない医療機能</p>
     <h2 id="essential-care-heading">もし明日、済生会がなくなったら</h2>
     <img class="healthcare-detail__figure" src="{{ '/assets/images/priorities/healthcare-section-01.png' | relative_url }}" alt="済生会日田病院が担う重症救急と小児医療・小児救急、失われた場合の影響を示す説明図">
     <details class="healthcare-detail__details">
@@ -43,7 +48,7 @@ title: 地域医療を守る
   </section>
 
   <section class="healthcare-detail__section" id="structural-deficit" aria-labelledby="structural-deficit-heading">
-    <p class="healthcare-detail__eyebrow">② 構造的な問題と病院の改善の取組</p>
+    <p class="healthcare-detail__eyebrow"><b class="pr-num">02</b> 構造的な問題と病院の改善の取組</p>
     <h2 id="structural-deficit-heading">なぜ赤字になるのか</h2>
     <img class="healthcare-detail__figure" src="{{ '/assets/images/priorities/healthcare-section-02.png' | relative_url }}" alt="地域に必要な医療機能の維持費と地域特有の収益上の限界、病院の経営改善の取組を示す説明図">
     <details class="healthcare-detail__details">
@@ -57,7 +62,7 @@ title: 地域医療を守る
   </section>
 
   <section class="healthcare-detail__section" id="support-amount" aria-labelledby="support-amount-heading">
-    <p class="healthcare-detail__eyebrow">③ 公的支援の額と負担</p>
+    <p class="healthcare-detail__eyebrow"><b class="pr-num">03</b> 公的支援の額と負担</p>
     <h2 id="support-amount-heading">済生会を残すのに必要な支援額</h2>
     <img class="healthcare-detail__figure" src="{{ '/assets/images/priorities/healthcare-section-03.png' | relative_url }}" alt="当期活動増減差額の推移、3市町の支援額内訳、日田市負担額への特別交付税措置を示す説明図">
     <div class="healthcare-detail__numbers" aria-label="支援額の主要数字">
@@ -75,7 +80,7 @@ title: 地域医療を守る
   </section>
 
   <section class="healthcare-detail__section" id="future-healthcare" aria-labelledby="future-healthcare-heading">
-    <p class="healthcare-detail__eyebrow">④ 持続可能な地域医療体制へ</p>
+    <p class="healthcare-detail__eyebrow"><b class="pr-num">04</b> 持続可能な地域医療体制へ</p>
     <h2 id="future-healthcare-heading">日田市の医療のこれから</h2>
     <img class="healthcare-detail__figure" src="{{ '/assets/images/priorities/healthcare-section-04.png' | relative_url }}" alt="令和8年度から令和13年度以降までの日田市の医療体制の検討工程を示す説明図">
     <div class="healthcare-detail__confirmed">
@@ -164,3 +169,4 @@ title: 地域医療を守る
 @media(max-width:560px){.healthcare-detail__jump-nav{gap:4px}}
 @media(max-width:420px){.healthcare-detail__hero,.healthcare-detail__section{padding:1rem .75rem}.healthcare-detail__mascot{height:138px;margin:.4rem 0 .25rem}.healthcare-detail__mascot img{height:136px;max-width:75%}.healthcare-detail__jump-nav{gap:.25rem;margin-top:.25rem}.healthcare-detail__details summary,.healthcare-detail__history>summary{padding:.8rem .75rem}.healthcare-detail__details>div,.healthcare-detail__history>div{padding:0 .75rem .8rem}}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/priorities.css' | relative_url }}">

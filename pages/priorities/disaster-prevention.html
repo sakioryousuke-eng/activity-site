@@ -3,28 +3,34 @@ layout: default
 title: 防災・避難所環境
 ---
 {% assign priority_meta = site.data.priorities.priorities | where: "slug", "disaster-prevention" | first %}
-<article class="disaster-priority">
-<header class="disaster-priority__hero">
-  <div class="disaster-priority__meta"><span>取組継続中</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
-  <h1>防災・避難所環境</h1>
-  <p class="disaster-priority__subtitle">災害が起きたとき、実際に命を守れる状態へ</p>
-  <p class="disaster-priority__lead">制度や計画、設備があるだけでは十分ではありません。災害が起きたときに実際に機能するところまで、平時から確かめ、整え続けます。</p>
-  <div class="disaster-priority__mascot" aria-hidden="true"><span></span><img src="{{ '/assets/images/priorities/disaster-mascot.png' | relative_url }}" alt=""><span></span></div>
-  <nav class="disaster-priority__entrances" aria-label="4つの重点">
+<article class="pr-detail disaster-priority">
+<nav class="pr-crumb" aria-label="パンくずリスト"><a href="{{ '/pages/priorities.html' | relative_url }}">重点課題</a><span aria-hidden="true">›</span>{{ priority_meta.title }}</nav>
+  <header class="pr-panel">
+    <div>
+      <div class="pr-line"><b>重点 04</b><span>防災・避難所環境</span></div>
+      <h1>災害が起きたとき、<wbr>実際に命を守れる<wbr>状態へ</h1>
+      <div class="pr-meta"><span>取組継続中</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
+    </div>
+    <img src="{{ '/assets/images/priorities/disaster-mascot.png' | relative_url }}" alt="">
+  </header>
+  <div>
+    <h2 class="pr-sub">4つのテーマ</h2>
+    <nav class="pr-tiles" aria-label="4つの重点">
     <a href="#safer-place" aria-label="避難するなら、家より安全な場所へ移動"><img src="{{ '/assets/images/priorities/disaster-safer-place.png' | relative_url }}" alt="避難しといてよかった"></a>
     <a href="#working-shelter" aria-label="もしもの時に、命と生活を守れる避難所へ移動"><img src="{{ '/assets/images/priorities/disaster-working-shelter.png' | relative_url }}" alt="もしもの時、命を守る設備を整える"></a>
     <a href="#evacuation-route" aria-label="危険な道を把握し、避難できる道を確保するへ移動"><img src="{{ '/assets/images/priorities/disaster-evacuation-route.png' | relative_url }}" alt="命を救う道を知っていますか？"></a>
     <a href="#community-readiness" aria-label="災害が来る前に、地域で動ける状態をつくるへ移動"><img src="{{ '/assets/images/priorities/disaster-community-readiness.png' | relative_url }}" alt="その準備が、あなたの大事な人を守る"></a>
   </nav>
-</header>
+  </div>
+  <div class="pr-quote"><b>私の考え</b><p>制度や計画、設備があるだけでは十分ではありません。災害が起きたときに実際に機能するところまで、平時から確かめ、整え続けます。</p></div>
 
-<section class="disaster-priority__section" id="safer-place"><p class="disaster-priority__number">01</p><h2>避難するなら、家より安全な場所へ</h2>
+<section class="disaster-priority__section" id="safer-place"><p class="disaster-priority__number"><b class="pr-num">01</b></p><h2>避難するなら、家より安全な場所へ</h2>
   <p>自宅が安全なら、自宅にとどまる選択もあります。一方で、避難を選んだ人が、その判断によってかえって危険になる仕組みはなくさなければなりません。</p>
   <div class="disaster-priority__track"><div><small>現在確認できていること</small><strong>災害種別の開設基準と実際の運用</strong><p>風水害では気象状況や浸水・土砂災害の危険度を考慮し、地震では震度や施設の安全性を確認して避難所を開設する。2026年7月28日の地震では通常の避難所開設基準には至らなかったが、中央公民館を自主避難所として開設した。</p></div><div><small>今後確認すること</small><strong>早期避難と、実際に開いている避難所の整合</strong><p>安全なうちに避難できるよう、地域ごとの避難先、開設時期、周知が実際の避難行動につながる状態かを確認する。</p></div></div>
   <p class="disaster-priority__closing">避難しといてよかった。</p>
 </section>
 
-<section class="disaster-priority__section" id="working-shelter"><p class="disaster-priority__number">02</p><h2>もしもの時に、命と生活を守れる避難所へ</h2><p>計画や備品の有無だけでなく、それぞれの避難所で災害時に使える状態かを、5つの基礎機能で追います。</p>
+<section class="disaster-priority__section" id="working-shelter"><p class="disaster-priority__number"><b class="pr-num">02</b></p><h2>もしもの時に、命と生活を守れる避難所へ</h2><p>計画や備品の有無だけでなく、それぞれの避難所で災害時に使える状態かを、5つの基礎機能で追います。</p>
   <div class="disaster-priority__track"><div><small>現在確認できていること</small><strong>人数上は想定避難者を収容可能</strong><p>屋内避難所89か所を全て開設した場合の収容可能人数は7,562人。最大震度6強の場合の想定避難者3,300人について、市は人数上は収容可能としている。</p></div><div><small>今後確認すること</small><strong>夏場に安全に滞在できるか</strong><p>市は、夏季・冬季の気温への配慮について「これからの取組」と答弁した。人数を収容できることと、夏場に安全に滞在できることは別であり、大規模災害時の気温対策が今後の課題となっている。</p></div></div>
   <div class="disaster-priority__dashboard">
   <article><header><span>整備中</span><h3>空調</h3></header><b>暑さ・寒さから命を守る</b><dl><dt>現状・市の計画</dt><dd>市内小中学校4校の体育館に移動式エアコンを導入。固定式空調については教育部局で設計作業が進められている。</dd><dt>不足・確認</dt><dd>多数避難時の冷房能力、移動式エアコンの実効性、固定式・家庭用ルームエアコン等との役割分担。</dd><dt>活動</dt><dd>他自治体の実証も参考に、災害時に実際に機能する空調方式を確認する。</dd></dl></article>
@@ -35,11 +41,11 @@ title: 防災・避難所環境
   </div><p class="disaster-priority__note">各項目は、確認や整備に合わせて「現状・市の整備計画・不足・活動」を更新します。</p><p class="disaster-priority__closing">「ここなら大丈夫」と思える避難所へ。</p>
 </section>
 
-<section class="disaster-priority__section" id="evacuation-route"><p class="disaster-priority__number">03</p><h2>危険な道を把握し、避難できる道を確保する</h2><p>危険箇所を一覧にすることが目的ではありません。改善できる危険は改善し、難しい場所には別ルート・別の避難先・早期避難を用意します。</p>
+<section class="disaster-priority__section" id="evacuation-route"><p class="disaster-priority__number"><b class="pr-num">03</b></p><h2>危険な道を把握し、避難できる道を確保する</h2><p>危険箇所を一覧にすることが目的ではありません。改善できる危険は改善し、難しい場所には別ルート・別の避難先・早期避難を用意します。</p>
 <ol class="disaster-priority__flow"><li><strong>把握</strong><span>冠水、土砂、倒木、道路寸断を確かめる</span></li><li><strong>改善</strong><span>平時に改善できる危険へ対応する</span></li><li><strong>代替</strong><span>別ルート・避難先・早期避難を決める</span></li></ol>
 <div class="disaster-priority__track"><div><small>現在確認できていること</small><strong>地域との確認、代替経路、早期避難</strong><p>市は毎年、地域と道路・水路・急傾斜地等を確認し、避難経路に危険箇所がある場合は、代替経路の確保、早期避難の呼びかけ、必要に応じた避難経路の変更を行っている。</p></div><div><small>今後確認すること</small><strong>個別の危険箇所を実際の改善へ</strong><p>三和小学校周辺を含め、冠水・排水など具体的な課題について、改良、代替経路、別の避難先等が実際にどう整理されるかを追う。</p></div></div><p class="disaster-priority__closing">命を救う道を知っていますか？</p></section>
 
-<section class="disaster-priority__section" id="community-readiness"><p class="disaster-priority__number">04</p><h2>災害が来る前に、地域で動ける状態をつくる</h2><p>行政が仕組み・情報・設備・支援を整えた上で、災害直後に地域でできることを実際に動かせる状態にします。</p>
+<section class="disaster-priority__section" id="community-readiness"><p class="disaster-priority__number"><b class="pr-num">04</b></p><h2>災害が来る前に、地域で動ける状態をつくる</h2><p>行政が仕組み・情報・設備・支援を整えた上で、災害直後に地域でできることを実際に動かせる状態にします。</p>
 <ol class="disaster-priority__flow four"><li><strong>備える</strong><span>資機材・人・連絡手段</span></li><li><strong>確かめる</strong><span>中身・燃料・動作・期限</span></li><li><strong>使えるようにする</strong><span>開ける人・操作する人・連絡先</span></li><li><strong>繰り返す</strong><span>訓練・見直し・引き継ぎ</span></li></ol>
 <div class="disaster-priority__check"><h3>実践チェック</h3><ul><li>防災倉庫は必要なときに開けられるか</li><li>発電機は動き、燃料と接続機器があるか</li><li>土のうをすぐ作成・配置できるか</li><li>操作する人と連絡先が決まっているか</li><li>訓練・点検・備品更新が続いているか</li></ul></div>
 <div class="disaster-priority__track"><div><small>現在確認できていること</small><strong>地域の訓練と行政の初動体制</strong><p>自主防災組織には避難ルートの協議や防災訓練を要請・支援している。行政側では、震度に応じた職員参集、チャット・メールによる連絡体制を整え、支障事例を毎年の災害対応マニュアル改定へ反映している。</p></div><div><small>今後確認すること</small><strong>非常時にも同じ判断で動けるか</strong><p>通信障害や職員自身の被災、道路寸断等があっても、避難所を開設する職員と自主防災組織が役割を共有し、初動が機能する状態かを確認する。</p></div></div><p class="disaster-priority__closing">その準備が、あなたの大事な人を守る。</p></section>
@@ -62,3 +68,4 @@ title: 防災・避難所環境
 @media(min-width:720px){.disaster-priority__entrances{max-width:900px;margin:.35rem auto 0}.disaster-priority__track,.disaster-priority__records,.disaster-priority__dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.disaster-priority__dashboard .wide{grid-column:1/-1}.disaster-priority__flow{grid-template-columns:repeat(3,minmax(0,1fr))}.disaster-priority__flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.disaster-priority__hero,.disaster-priority__section{padding:1rem .7rem}.disaster-priority__mascot{height:138px;margin:.4rem 0 .25rem}.disaster-priority__mascot img{height:136px;max-width:75%}.disaster-priority__entrances{gap:4px}.disaster-priority__lead{font-size:.93rem}}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/priorities.css' | relative_url }}">

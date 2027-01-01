@@ -3,8 +3,9 @@ layout: default
 title: 重点課題
 ---
 
-<header class="priority-heading-band">
-  <h1>🎯 重点課題</h1>
+<link rel="stylesheet" href="{{ '/assets/css/priorities.css' | relative_url }}">
+<header class="priority-heading-band pr-panel">
+  <h1>重点課題</h1>
   <nav class="priority-index" aria-label="重点課題のページ内目次">
     <a href="#school-refusal-healthy-development">不登校・健全育成</a>
     <a href="#heatstroke-prevention">熱中症対策</a>
@@ -17,13 +18,12 @@ title: 重点課題
 {% for priority in site.data.priorities.priorities %}
   {% if priority.slug == 'school-refusal-healthy-development' %}
   <a class="priority-card priority-card--school" id="{{ priority.slug }}" href="{{ priority.detail_url | relative_url }}" aria-label="不登校・健全育成の詳細を見る">
-    <div class="priority-card--school__mascot" aria-hidden="true">
+    <div class="pr-line"><b>重点 0{{ forloop.index }}</b><h2>不登校・健全育成</h2></div>
+    <div class="pr-pair">
+      <p class="priority-card--school__message">不登校になっても<wbr>孤立させず、<wbr>安心できる<wbr>居場所と<wbr>社会との接点に<wbr>つなぎます。</p>
       <img src="{{ '/assets/images/priorities/mascot-formal-source.png' | relative_url }}" alt="">
     </div>
-    <div class="priority-card--school__content">
-      <h2>不登校・健全育成</h2>
-      <p class="priority-card--school__message">不登校になっても孤立させず、安心できる居場所と社会との接点につなぎます。</p>
-      <ul class="priority-card--school__panels" aria-label="4つのサブテーマ">
+    <ul class="priority-card--school__panels" aria-label="4つのサブテーマ">
         <li>
           <img src="{{ '/assets/images/priorities/highschool-support-source.png' | relative_url }}" alt="高校生への不登校支援">
         </li>
@@ -37,59 +37,52 @@ title: 重点課題
           <img src="{{ '/assets/images/priorities/develop-a-talent-source.png' | relative_url }}" alt="一芸を育て、人生を豊かにする">
         </li>
       </ul>
-      <span class="priority-card__more" aria-hidden="true">詳しく見る →</span>
-    </div>
+    <div class="pr-foot"><span>情報確認　{{ priority.information_checked }}</span><strong aria-hidden="true">詳しく見る →</strong></div>
   </a>
   {% elsif priority.slug == 'heatstroke-prevention' %}
   <a class="priority-card priority-card--heatstroke" id="{{ priority.slug }}" href="{{ priority.detail_url | relative_url }}" aria-label="熱中症対策の詳細を見る">
-    <div class="priority-card--heatstroke__mascot" aria-hidden="true">
+    <div class="pr-line"><b>重点 0{{ forloop.index }}</b><h2>熱中症対策</h2></div>
+    <div class="pr-pair">
+      <p class="priority-card--heatstroke__message">家庭を、<wbr>暑さから<wbr>命を守れる場所に。</p>
       <img src="{{ '/assets/images/priorities/heatstroke-mascot.png' | relative_url }}" alt="">
     </div>
-    <div class="priority-card--heatstroke__content">
-      <h2>熱中症対策</h2>
-      <p class="priority-card--heatstroke__message">家庭を、暑さから命を守れる場所に。</p>
-      <ul class="priority-card--heatstroke__panels" aria-label="4つのサブテーマ">
+    <ul class="priority-card--heatstroke__panels" aria-label="4つのサブテーマ">
         <li><img src="{{ '/assets/images/priorities/heatstroke-home_safe-series.png' | relative_url }}" alt="家庭を安全な場所にする"></li>
         <li><img src="{{ '/assets/images/priorities/heatstroke-ac_normal-series.png' | relative_url }}" alt="エアコンを当たり前にする"></li>
         <li><img src="{{ '/assets/images/priorities/heatstroke-support_reaches-series.png' | relative_url }}" alt="必要な人に届く制度にする"></li>
         <li><img src="{{ '/assets/images/priorities/heatstroke-keep_using-series.png' | relative_url }}" alt="使い続けられるようにする"></li>
       </ul>
-      <span class="priority-card__more" aria-hidden="true">詳しく見る →</span>
-    </div>
+    <div class="pr-foot"><span>情報確認　{{ priority.information_checked }}</span><strong aria-hidden="true">詳しく見る →</strong></div>
   </a>
   {% elsif priority.slug == 'community-healthcare' %}
   <a class="priority-card priority-card--healthcare" id="{{ priority.slug }}" href="{{ priority.detail_url | relative_url }}" aria-label="地域医療の詳細を見る">
-    <div class="priority-card--healthcare__mascot" aria-hidden="true">
+    <div class="pr-line"><b>重点 0{{ forloop.index }}</b><h2>地域医療</h2></div>
+    <div class="pr-pair">
+      <p class="priority-card--healthcare__message">地域に欠かせない医療を、<wbr>これからも残すために。</p>
       <img src="{{ '/assets/images/priorities/healthcare-mascot.png' | relative_url }}" alt="">
     </div>
-    <div class="priority-card--healthcare__content">
-      <h2>地域医療</h2>
-      <p class="priority-card--healthcare__message">地域に欠かせない医療を、これからも残すために。</p>
-      <ul class="priority-card--healthcare__panels" aria-label="4つのサブテーマ">
+    <ul class="priority-card--healthcare__panels" aria-label="4つのサブテーマ">
         <li><img src="{{ '/assets/images/priorities/healthcare-essential-care.png' | relative_url }}" alt="なくせない医療を守る"></li>
         <li><img src="{{ '/assets/images/priorities/healthcare-emergency-readiness.png' | relative_url }}" alt="救急を守るには、待つためのお金がいる"></li>
         <li><img src="{{ '/assets/images/priorities/healthcare-child-care.png' | relative_url }}" alt="子どもの医療を守るために必要なお金"></li>
         <li><img src="{{ '/assets/images/priorities/healthcare-disaster-readiness.png' | relative_url }}" alt="もしもにそなえた安心・安全のために"></li>
       </ul>
-      <span class="priority-card__more" aria-hidden="true">詳しく見る →</span>
-    </div>
+    <div class="pr-foot"><span>情報確認　{{ priority.information_checked }}</span><strong aria-hidden="true">詳しく見る →</strong></div>
   </a>
   {% elsif priority.slug == 'disaster-prevention' %}
   <a class="priority-card priority-card--disaster" id="{{ priority.slug }}" href="{{ priority.detail_url | relative_url }}" aria-label="防災・避難所環境の詳細を見る">
-    <div class="priority-card--disaster__mascot" aria-hidden="true">
+    <div class="pr-line"><b>重点 0{{ forloop.index }}</b><h2>防災・避難所環境</h2></div>
+    <div class="pr-pair">
+      <p class="priority-card--disaster__message">災害が起きたときに、<wbr>命を守れる状態を<wbr>平時からつくります。</p>
       <img src="{{ '/assets/images/priorities/disaster-mascot.png' | relative_url }}" alt="">
     </div>
-    <div class="priority-card--disaster__content">
-      <h2>防災・避難所環境</h2>
-      <p class="priority-card--disaster__message">災害が起きたときに、命を守れる状態を平時からつくります。</p>
-      <ul class="priority-card--disaster__panels" aria-label="4つのサブテーマ">
+    <ul class="priority-card--disaster__panels" aria-label="4つのサブテーマ">
         <li><img src="{{ '/assets/images/priorities/disaster-safer-place.png' | relative_url }}" alt="避難しといてよかった"></li>
         <li><img src="{{ '/assets/images/priorities/disaster-working-shelter.png' | relative_url }}" alt="もしもの時、命を守る設備を整える"></li>
         <li><img src="{{ '/assets/images/priorities/disaster-evacuation-route.png' | relative_url }}" alt="命を救う道を知っていますか？"></li>
         <li><img src="{{ '/assets/images/priorities/disaster-community-readiness.png' | relative_url }}" alt="その準備が、あなたの大事な人を守る"></li>
       </ul>
-      <span class="priority-card__more" aria-hidden="true">詳しく見る →</span>
-    </div>
+    <div class="pr-foot"><span>情報確認　{{ priority.information_checked }}</span><strong aria-hidden="true">詳しく見る →</strong></div>
   </a>
   {% else %}
   <article class="priority-card" id="{{ priority.slug }}">
@@ -109,92 +102,3 @@ title: 重点課題
 </div>
 
 <p style="margin:1.5rem 0 0;"><a href="{{ '/' | relative_url }}">← プロフィールに戻る</a></p>
-
-<style>
-.priority-heading-band{display:grid;grid-template-columns:max-content minmax(40px,1fr) max-content;align-items:start;width:100%;margin:0 0 1.2rem;padding:.3rem .2rem .4rem;border-bottom:1px solid #e7dced}
-.priority-heading-band h1{grid-column:1;margin:0;white-space:nowrap;font-size:clamp(1.28rem,4.8vw,2rem);line-height:1.15}
-.priority-index{grid-column:3;display:grid;grid-template-columns:repeat(2,max-content);gap:.3rem .4rem;justify-self:end;margin:0}
-.priority-index a{display:block;min-width:0;padding:.15rem .12rem .12rem;border-bottom:1px solid #cbb7d6;color:#4d176e;font-size:clamp(.68rem,1.65vw,.8rem);font-weight:700;line-height:1.15;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
-.priority-index a:hover,.priority-index a:focus-visible{border-color:#7c3b9c;color:#7c3b9c}
-.priority-grid{display:grid;gap:1.2rem;grid-template-columns:1fr}
-@media(min-width:720px){.priority-grid{grid-template-columns:1fr 1fr}.priority-card--school,.priority-card--heatstroke,.priority-card--healthcare,.priority-card--disaster{grid-column:1/-1}}
-.priority-card{position:relative;scroll-margin-top:1rem;border-radius:16px;padding:1.2rem;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.05)}
-.priority-card:hover{transform:translateY(-3px);box-shadow:0 6px 12px rgba(0,0,0,.1)}
-.priority-title{font-weight:700;margin-bottom:.4rem}
-.priority-chip{font-size:.8rem;padding:.2rem .6rem;border-radius:999px;margin-left:.4rem}
-.priority-status-準備中{background:#fee2e2;color:#991b1b}
-.priority-status-進展あり{background:#eef2ff;color:#3730a3}
-.priority-link{display:block;margin-top:.7rem;color:#6b7280;font-size:.8rem}
-.priority-card__more{align-self:flex-end;margin:.52rem .08rem 0;color:#4d176e;font-size:.82rem;font-weight:650;line-height:1.3;text-decoration:underline;text-decoration-color:#cbb7d6;text-underline-offset:.2em}
-.priority-card--school{display:grid;grid-template-columns:minmax(0,33%) minmax(0,67%);box-sizing:border-box;min-height:390px;overflow:hidden;border:1px solid #e2d4e9;padding:0;background:#faf6fc;color:inherit;text-decoration:none;box-shadow:0 5px 14px rgba(77,23,110,.08);transition:transform .16s,border-color .16s,box-shadow .16s}
-.priority-card--school:hover,.priority-card--school:focus-visible{transform:translateY(-3px);border-color:#c9add8;box-shadow:0 10px 22px rgba(77,23,110,.16);outline:none}
-.priority-card--school:active{transform:translateY(-1px);box-shadow:0 6px 14px rgba(77,23,110,.13)}
-.priority-card--school__mascot{display:flex;min-width:0;align-items:center;justify-content:center;overflow:hidden;line-height:0}
-.priority-card--school__mascot img{display:block;width:96%;height:96%;object-fit:contain;object-position:50% 50%;image-rendering:pixelated}
-.priority-card--school__content{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:1rem 1.1rem}
-.priority-card--school h2{margin:0;color:#4d176e;font-size:clamp(1.25rem,4.7vw,1.8rem);line-height:1.25}
-.priority-card--school__message{margin:.55rem 0 .7rem;color:#2e2432;font-size:.96rem;font-weight:700;line-height:1.65}
-.priority-card--school__panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;width:100%;max-width:460px;margin:0 auto;padding:0;list-style:none}
-.priority-card--school__panels li{min-width:0;line-height:0}
-.priority-card--school__panels img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.priority-card--heatstroke{display:grid;grid-template-columns:minmax(0,33%) minmax(0,67%);box-sizing:border-box;min-height:390px;overflow:hidden;border:1px solid #f1c49d;padding:0;background:#fff9f1;color:inherit;text-decoration:none;box-shadow:0 5px 14px rgba(189,87,10,.08);transition:transform .16s,border-color .16s,box-shadow .16s}
-.priority-card--heatstroke:hover,.priority-card--heatstroke:focus-visible{transform:translateY(-3px);border-color:#e48334;box-shadow:0 10px 22px rgba(189,87,10,.16);outline:none}
-.priority-card--heatstroke:active{transform:translateY(-1px);box-shadow:0 6px 14px rgba(189,87,10,.13)}
-.priority-card--heatstroke__mascot{display:flex;min-width:0;align-items:center;justify-content:center;overflow:hidden;line-height:0}
-.priority-card--heatstroke__mascot img{display:block;width:96%;height:96%;object-fit:contain;object-position:50% 50%;image-rendering:pixelated}
-.priority-card--heatstroke__content{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:1rem 1.1rem}
-.priority-card--heatstroke h2{margin:0;color:#b94f08;font-size:clamp(1.25rem,4.7vw,1.8rem);line-height:1.25}
-.priority-card--heatstroke__message{margin:.55rem 0 .7rem;color:#352a24;font-size:.96rem;font-weight:700;line-height:1.65}
-.priority-card--heatstroke__panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;width:100%;max-width:460px;margin:0 auto;padding:0;list-style:none}
-.priority-card--heatstroke__panels li{min-width:0;line-height:0}
-.priority-card--heatstroke__panels img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.priority-card--healthcare{display:grid;grid-template-columns:minmax(0,33%) minmax(0,67%);box-sizing:border-box;min-height:390px;overflow:hidden;border:1px solid #cfe89a;padding:0;background:#f8fced;color:inherit;text-decoration:none;box-shadow:0 5px 14px rgba(91,132,0,.08);transition:transform .16s,border-color .16s,box-shadow .16s}
-.priority-card--healthcare:hover,.priority-card--healthcare:focus-visible{transform:translateY(-3px);border-color:#9dcc42;box-shadow:0 10px 22px rgba(91,132,0,.16);outline:none}
-.priority-card--healthcare:active{transform:translateY(-1px);box-shadow:0 6px 14px rgba(91,132,0,.13)}
-.priority-card--healthcare__mascot{display:flex;min-width:0;align-items:center;justify-content:center;overflow:hidden;line-height:0}
-.priority-card--healthcare__mascot img{display:block;width:96%;height:96%;object-fit:contain;object-position:50% 50%;image-rendering:pixelated}
-.priority-card--healthcare__content{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:1rem 1.1rem}
-.priority-card--healthcare h2{margin:0;color:#557d00;font-size:clamp(1.25rem,4.7vw,1.8rem);line-height:1.25}
-.priority-card--healthcare__message{margin:.55rem 0 .7rem;color:#2f3923;font-size:.96rem;font-weight:700;line-height:1.65}
-.priority-card--healthcare__panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;width:100%;max-width:460px;margin:0 auto;padding:0;list-style:none}
-.priority-card--healthcare__panels li{min-width:0;line-height:0}
-.priority-card--healthcare__panels img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.priority-card--disaster{display:grid;grid-template-columns:minmax(0,33%) minmax(0,67%);box-sizing:border-box;min-height:390px;overflow:hidden;border:1px solid #b9dd67;padding:0;background:#faf6fc;color:inherit;text-decoration:none;box-shadow:0 5px 14px rgba(77,23,110,.1);transition:transform .16s,border-color .16s,box-shadow .16s}
-.priority-card--disaster:hover,.priority-card--disaster:focus-visible{transform:translateY(-3px);border-color:#91c51b;box-shadow:0 10px 22px rgba(77,23,110,.18);outline:none}
-.priority-card--disaster:active{transform:translateY(-1px);box-shadow:0 6px 14px rgba(77,23,110,.14)}
-.priority-card--disaster__mascot{display:flex;min-width:0;align-items:center;justify-content:center;overflow:hidden;line-height:0}
-.priority-card--disaster__mascot img{display:block;width:96%;height:96%;object-fit:contain;object-position:50% 50%;image-rendering:pixelated}
-.priority-card--disaster__content{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:1rem 1.1rem}
-.priority-card--disaster h2{margin:0;color:#4d176e;font-size:clamp(1.25rem,4.7vw,1.8rem);line-height:1.25}
-.priority-card--disaster__message{margin:.55rem 0 .7rem;color:#2e2432;font-size:.96rem;font-weight:700;line-height:1.65}
-.priority-card--disaster__panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;width:100%;max-width:460px;margin:0 auto;padding:0;list-style:none}
-.priority-card--disaster__panels li{min-width:0;line-height:0}
-.priority-card--disaster__panels img{display:block;width:100%;height:auto;image-rendering:pixelated}
-@media(max-width:430px){
-  .priority-heading-band{grid-template-columns:max-content minmax(24px,1fr) max-content;margin-bottom:1rem;padding:.25rem 0 .32rem}
-  .priority-heading-band h1{font-size:1.18rem;letter-spacing:-.05em}
-  .priority-index{gap:.24rem}
-  .priority-index a{padding:.12rem .08rem .1rem;font-size:.59rem;letter-spacing:-.055em}
-  .priority-card--school{grid-template-columns:minmax(0,33%) minmax(0,67%);min-height:420px}
-  .priority-card--school__content{padding:.72rem .55rem}
-  .priority-card--school h2{font-size:1.08rem;letter-spacing:-.04em}
-  .priority-card--school__message{margin:.4rem 0 .52rem;font-size:.75rem;line-height:1.5}
-  .priority-card--school__panels{gap:.28rem}
-  .priority-card--heatstroke{grid-template-columns:minmax(0,33%) minmax(0,67%);min-height:420px}
-  .priority-card--heatstroke__content{padding:.72rem .55rem}
-  .priority-card--heatstroke h2{font-size:1.08rem;letter-spacing:-.04em}
-  .priority-card--heatstroke__message{margin:.4rem 0 .52rem;font-size:.75rem;line-height:1.5}
-  .priority-card--heatstroke__panels{gap:.28rem}
-  .priority-card--healthcare{grid-template-columns:minmax(0,33%) minmax(0,67%);min-height:420px}
-  .priority-card--healthcare__content{padding:.72rem .55rem}
-  .priority-card--healthcare h2{font-size:1.08rem;letter-spacing:-.04em}
-  .priority-card--healthcare__message{margin:.4rem 0 .52rem;font-size:.75rem;line-height:1.5}
-  .priority-card--healthcare__panels{gap:.28rem}
-  .priority-card--disaster{grid-template-columns:minmax(0,33%) minmax(0,67%);min-height:420px}
-  .priority-card--disaster__content{padding:.72rem .55rem}
-  .priority-card--disaster h2{font-size:1.08rem;letter-spacing:-.04em}
-  .priority-card--disaster__message{margin:.4rem 0 .52rem;font-size:.75rem;line-height:1.5}
-  .priority-card--disaster__panels{gap:.28rem}
-  .priority-card__more{margin-top:.42rem;font-size:.76rem}
-}
-</style>

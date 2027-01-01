@@ -4,16 +4,19 @@ title: 熱中症対策
 ---
 
 {% assign priority_meta = site.data.priorities.priorities | where: "slug", "heatstroke-prevention" | first %}
-<article class="heatstroke-detail">
-  <header class="heatstroke-detail__hero">
-    <div class="heatstroke-detail__meta"><span class="heatstroke-detail__status">進展あり</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
-    <h1>熱中症対策</h1>
-    <p class="heatstroke-detail__subtitle">家庭を、暑さから命を守れる場所に。</p>
-    <p class="heatstroke-detail__message">日田の夏を我慢だけで乗り切るのではなく、家庭を安全に過ごせる場所にするため、エアコンの購入・設置・使用まで切れ目なく考えます。</p>
-    <div class="heatstroke-detail__mascot" aria-hidden="true">
-      <img src="{{ '/assets/images/priorities/heatstroke-mascot.png' | relative_url }}" alt="">
+<article class="pr-detail heatstroke-detail">
+  <nav class="pr-crumb" aria-label="パンくずリスト"><a href="{{ '/pages/priorities.html' | relative_url }}">重点課題</a><span aria-hidden="true">›</span>{{ priority_meta.title }}</nav>
+  <header class="pr-panel">
+    <div>
+      <div class="pr-line"><b>重点 02</b><span>熱中症対策</span></div>
+      <h1>家庭を、<wbr>暑さから<wbr>命を守れる場所に。</h1>
+      <div class="pr-meta"><span class="heatstroke-detail__status">進展あり</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
     </div>
-    <nav class="heatstroke-detail__jump-nav" aria-label="熱中症対策の4つの取組">
+    <img src="{{ '/assets/images/priorities/heatstroke-mascot.png' | relative_url }}" alt="">
+  </header>
+  <div>
+    <h2 class="pr-sub">4つのテーマ</h2>
+    <nav class="pr-tiles" aria-label="熱中症対策の4つの取組">
       <a href="#home-safety" aria-label="家庭を安全な場所にするへ移動">
         <img src="{{ '/assets/images/priorities/heatstroke-card-01.png' | relative_url }}" alt="家庭を安全な場所にする">
       </a>
@@ -27,10 +30,11 @@ title: 熱中症対策
         <img src="{{ '/assets/images/priorities/heatstroke-card-04.png' | relative_url }}" alt="使い続けられるようにする">
       </a>
     </nav>
-  </header>
+  </div>
+  <div class="pr-quote"><b>私の考え</b><p>日田の夏を我慢だけで乗り切るのではなく、家庭を安全に過ごせる場所にするため、エアコンの購入・設置・使用まで切れ目なく考えます。</p></div>
 
   <section class="heatstroke-detail__section" id="home-safety" aria-labelledby="home-safety-heading">
-    <p class="heatstroke-detail__eyebrow">① 家庭を安全な場所にする</p>
+    <p class="heatstroke-detail__eyebrow"><b class="pr-num">01</b> 家庭を安全な場所にする</p>
     <h2 id="home-safety-heading">省エネ家電購入費補助</h2>
     <p class="heatstroke-detail__amount">本体購入額の3分の1・<strong>上限5万円</strong></p>
     <ul>
@@ -51,7 +55,7 @@ title: 熱中症対策
   </section>
 
   <section class="heatstroke-detail__section" id="aircon-normal" aria-labelledby="aircon-normal-heading">
-    <p class="heatstroke-detail__eyebrow">② エアコンを当たり前にする</p>
+    <p class="heatstroke-detail__eyebrow"><b class="pr-num">02</b> エアコンを当たり前にする</p>
     <h2 id="aircon-normal-heading">熱中症の危険性・エアコンの必要性</h2>
     <ul>
       <li>高齢になると暑さを感じにくい場合があります。</li>
@@ -86,7 +90,7 @@ title: 熱中症対策
   </section>
 
   <section class="heatstroke-detail__section" id="targeted-support" aria-labelledby="targeted-support-heading">
-    <p class="heatstroke-detail__eyebrow">③ 必要な人に届く制度にする</p>
+    <p class="heatstroke-detail__eyebrow"><b class="pr-num">03</b> 必要な人に届く制度にする</p>
     <h2 id="targeted-support-heading">高齢者エアコン設置支援</h2>
     <p class="heatstroke-detail__amount">補助率9割・<strong>上限9万円</strong></p>
     <ul>
@@ -109,7 +113,7 @@ title: 熱中症対策
   </section>
 
   <section class="heatstroke-detail__section" id="continuous-use" aria-labelledby="continuous-use-heading">
-    <p class="heatstroke-detail__eyebrow">④ 使い続けられるようにする</p>
+    <p class="heatstroke-detail__eyebrow"><b class="pr-num">04</b> 使い続けられるようにする</p>
     <h2 id="continuous-use-heading">電気代を理由に、エアコンの使用を控えないために。</h2>
     <p class="heatstroke-detail__proposal">今後の提案</p>
     <ul>
@@ -250,3 +254,4 @@ title: 熱中症対策
 @media(max-width:560px){.heatstroke-detail__jump-nav{gap:4px}}
 @media(max-width:390px){.heatstroke-detail__hero{padding:1rem .7rem}.heatstroke-detail__mascot{height:138px;margin:.4rem 0 .25rem}.heatstroke-detail__mascot img{height:136px;max-width:75%}.heatstroke-detail__jump-nav{gap:4px;margin-top:.25rem}.heatstroke-detail__message{font-size:.93rem}}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/priorities.css' | relative_url }}">

@@ -4,15 +4,19 @@ title: 不登校・健全育成
 ---
 
 {% assign priority_meta = site.data.priorities.priorities | where: "slug", "school-refusal-healthy-development" | first %}
-<article class="child-priority">
-  <header class="child-priority__hero">
-    <div class="child-priority__meta"><span>取組継続中</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
-    <h1>不登校・健全育成</h1>
-    <p class="child-priority__message">不登校になっても孤立させず、安心できる居場所と社会との接点につなぎます。</p>
-    <div class="child-priority__mascot" aria-hidden="true">
-      <img src="{{ '/assets/images/priorities/mascot-formal-source.png' | relative_url }}" alt="">
+<article class="pr-detail child-priority">
+  <nav class="pr-crumb" aria-label="パンくずリスト"><a href="{{ '/pages/priorities.html' | relative_url }}">重点課題</a><span aria-hidden="true">›</span>{{ priority_meta.title }}</nav>
+  <header class="pr-panel">
+    <div>
+      <div class="pr-line"><b>重点 01</b><span>不登校・健全育成</span></div>
+      <h1>学校に行かなくても、<wbr>一人じゃない。</h1>
+      <div class="pr-meta"><span>取組継続中</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
     </div>
-    <nav class="child-priority__policy-nav" aria-label="4つの重点項目">
+    <img src="{{ '/assets/images/priorities/mascot-formal-source.png' | relative_url }}" alt="">
+  </header>
+  <div>
+    <h2 class="pr-sub">4つのテーマ</h2>
+    <nav class="pr-tiles" aria-label="4つの重点項目">
       <a href="#high-school-support" aria-label="高校生への不登校支援">
         <img src="{{ '/assets/images/priorities/highschool-support-source.png' | relative_url }}" alt="高校生への不登校支援">
       </a>
@@ -26,20 +30,20 @@ title: 不登校・健全育成
         <img src="{{ '/assets/images/priorities/develop-a-talent-source.png' | relative_url }}" alt="一芸を育て、人生を豊かにする">
       </a>
     </nav>
-    <aside class="child-priority__origin" aria-label="この取組の原点">
-      <p><span>ORIGIN</span> この取組の原点</p>
+  </div>
+  <div class="pr-quote"><b>私の考え</b><p>不登校になっても<wbr>孤立させず、<wbr>安心できる<wbr>居場所と<wbr>社会との接点に<wbr>つなぎます。</p></div>
+  <aside class="child-priority__origin" aria-label="この取組の原点">
+      <p>この取組の原点</p>
       <strong>2023年公約「学校以外の出席手段で、不登校の数を減らす」</strong>
-      <em>学校に行かなくても、一人じゃない。</em>
       <a href="{{ '/pages/promises/school-outside-support.html' | relative_url }}">公約から現在までの変遷を見る →</a>
     </aside>
-  </header>
 
   <div class="child-priority__idea"><span>孤立させない</span><b>→</b><span>入口を一緒に探す</span><b>→</b><span>安心して挑戦する</span><b>→</b><span>自分らしく社会とつながる</span></div>
 
-  <section class="child-priority__section child-priority__claim" id="high-school-support"><p class="child-priority__eyebrow">高校年代まで切れ目なく</p><h2>高校生への不登校支援</h2><p class="child-priority__lead">相談につなぐだけで終わらせず、その先の居場所・学び・就労・地域との関わりまで支えます。</p><p>日田市は地理的特性から県の支援が届きにくく、県が主に所管する高校生への不登校支援も手薄になりやすい地域です。高校生の不登校が長期化してひきこもりへ移行することを防ぐためにも、学校への復帰だけを唯一のゴールにせず、社会との接点を途切れさせない仕組みを求めます。</p></section>
-  <section class="child-priority__section child-priority__claim" id="restart-entrances"><p class="child-priority__eyebrow">選べる道を、見つけやすく</p><h2>再出発の入り口を増やす</h2><p class="child-priority__lead">進学、就労、居場所、地域活動。本人の個性や状態に応じた入り口を、一緒に探します。</p><p>再出発の入り口は一つではありません。自分一人では見つけにくいこともあるからこそ、選択肢を増やし、入りやすく、見つけやすくすることが必要です。相談窓口の利用数だけでなく、その後に本人が望む学びや社会参加へつながったかを確かめます。</p></section>
-  <section class="child-priority__section child-priority__claim" id="safe-learning"><p class="child-priority__eyebrow">大人が、わざわざ整える</p><h2>安心して学べる「当たり前」を守る</h2><p class="child-priority__lead">子どもが危険を感じず学びに専念できる環境は、大人が先回りして整え、見守ることで成り立ちます。</p><p>デジタル上の犯罪・トラブルや性的な被害など、子どもを取り巻く危険は変化しています。子ども側だけに注意を求めるのではなく、大人側が変化に合わせ、施設、放課後、デジタル環境を含めた危険を減らし、安全な環境をつくります。</p></section>
-  <section class="child-priority__section child-priority__claim" id="develop-a-talent"><p class="child-priority__eyebrow">好き・得意を人生の財産に</p><h2>一芸を育て、人生を豊かにする</h2><p class="child-priority__lead">好きなことを一芸として磨き、自信と個性、自分の人生を支える力に育てます。</p><p>音楽、スポーツ、ゲーム、絵など、心から好きになれるものとの出会いは、子どもへの大切なギフトです。一芸は、不登校からの再出発や自立、社会との接続にもつながります。この土地に生まれ育つ子どもが、自分らしく歩くきっかけを増やします。</p></section>
+  <section class="child-priority__section child-priority__claim" id="high-school-support"><p class="child-priority__eyebrow"><b class="pr-num">01</b> 高校年代まで切れ目なく</p><h2>高校生への不登校支援</h2><p class="child-priority__lead">相談につなぐだけで終わらせず、その先の居場所・学び・就労・地域との関わりまで支えます。</p><p>日田市は地理的特性から県の支援が届きにくく、県が主に所管する高校生への不登校支援も手薄になりやすい地域です。高校生の不登校が長期化してひきこもりへ移行することを防ぐためにも、学校への復帰だけを唯一のゴールにせず、社会との接点を途切れさせない仕組みを求めます。</p></section>
+  <section class="child-priority__section child-priority__claim" id="restart-entrances"><p class="child-priority__eyebrow"><b class="pr-num">02</b> 選べる道を、見つけやすく</p><h2>再出発の入り口を増やす</h2><p class="child-priority__lead">進学、就労、居場所、地域活動。本人の個性や状態に応じた入り口を、一緒に探します。</p><p>再出発の入り口は一つではありません。自分一人では見つけにくいこともあるからこそ、選択肢を増やし、入りやすく、見つけやすくすることが必要です。相談窓口の利用数だけでなく、その後に本人が望む学びや社会参加へつながったかを確かめます。</p></section>
+  <section class="child-priority__section child-priority__claim" id="safe-learning"><p class="child-priority__eyebrow"><b class="pr-num">03</b> 大人が、わざわざ整える</p><h2>安心して学べる「当たり前」を守る</h2><p class="child-priority__lead">子どもが危険を感じず学びに専念できる環境は、大人が先回りして整え、見守ることで成り立ちます。</p><p>デジタル上の犯罪・トラブルや性的な被害など、子どもを取り巻く危険は変化しています。子ども側だけに注意を求めるのではなく、大人側が変化に合わせ、施設、放課後、デジタル環境を含めた危険を減らし、安全な環境をつくります。</p></section>
+  <section class="child-priority__section child-priority__claim" id="develop-a-talent"><p class="child-priority__eyebrow"><b class="pr-num">04</b> 好き・得意を人生の財産に</p><h2>一芸を育て、人生を豊かにする</h2><p class="child-priority__lead">好きなことを一芸として磨き、自信と個性、自分の人生を支える力に育てます。</p><p>音楽、スポーツ、ゲーム、絵など、心から好きになれるものとの出会いは、子どもへの大切なギフトです。一芸は、不登校からの再出発や自立、社会との接続にもつながります。この土地に生まれ育つ子どもが、自分らしく歩くきっかけを増やします。</p></section>
 
   <section class="child-priority__section"><h2>現在地</h2><div class="child-priority__current">
     <article><p class="child-priority__label">確認できたこと</p><p>学校内外の相談、居場所、学びの選択肢について取組が進められています。</p></article>
@@ -82,3 +86,4 @@ title: 不登校・健全育成
 @media(max-width:390px){.child-priority__hero{padding:1rem .7rem}.child-priority__mascot{height:138px;margin:.4rem 0 .25rem}.child-priority__mascot img{height:136px;max-width:75%}.child-priority__policy-nav{gap:4px;margin-top:.25rem}.child-priority__message{font-size:.93rem}.child-priority__idea{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.child-priority__policy-nav a{transition:none}}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/priorities.css' | relative_url }}">
