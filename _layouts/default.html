@@ -64,9 +64,41 @@
        サイトヘッダー
     ======================================== */
 
-    {% if page.home_cover %}
     .site-header {
-      padding: 0;
+      font-family: "Yu Gothic", Meiryo, sans-serif;
+      color: #341d46;
+    }
+    .site-header a, .site-header h1, .site-header p { font-family: inherit; }
+    {% unless page.home_cover %}
+    .site-header { position: relative; isolation: isolate; }
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: -16px 0;
+      z-index: -1;
+      background: #f7f6fb;
+      pointer-events: none;
+    }
+    {% endunless %}
+    .site-header .cover { text-decoration: none; }
+    .cover{width:min(980px,calc(100% - 24px));margin:16px auto}
+    .cover{position:relative;display:flex;overflow:hidden;align-items:center;height:clamp(115px,17.9vw,176px);border-radius:14px;background:radial-gradient(#6b298718 1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(110deg,#fffcf4,#f3eafa);box-shadow:0 3px #34174d,0 5px 15px #29173714}
+    .logo{display:flex;align-items:center;gap:1.1vw;padding-left:2%;z-index:1}
+    .logo img{width:clamp(64px,10vw,101px);filter:drop-shadow(0 4px 0 #4b1a691d)}
+    .logo h1{font-size:clamp(24px,4.5vw,47px);color:#32153f;letter-spacing:-.065em;font-weight:900;margin:0;line-height:1.3}
+    .logo em{color:#865297;font-style:normal}
+    .logo p{font-size:clamp(12px,1.6vw,17px);color:#3d214d;margin:7px 0 0;font-weight:bold}
+    .logo b{font-size:1.17em}
+    .ukai{position:absolute;right:0;height:100%;width:51%;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);background:#432162 url("{{ '/assets/images/community/saki-front.webp' | relative_url }}") 25% 44% / 100% auto no-repeat}
+    .cover:after{content:'';position:absolute;left:51%;height:120%;width:6px;transform:skew(-14deg);background:linear-gradient(#99c835 58%,#f38a1b 58% 80%,#622981 80%)}
+    @media(max-width:850px){.ukai{background-size:auto 310%;background-position:20% 37%}}
+    @media(max-width:600px){.cover{height:112px;margin-top:10px}
+    .logo{gap:4px;padding-left:1%}
+    .logo img{width:15vw}
+    .logo h1{font-size:5.15vw}
+    .logo p{font-size:2.6vw}
+    .ukai{width:42%;background-position:17% 37%}
+    .cover:after{left:59%;width:4px;transform:skew(-7deg)}
     }
 
     /* ========================================
@@ -77,7 +109,7 @@
       position: relative;
       z-index: 5;
       width: min(980px, calc(100% - 24px));
-      margin: -24px auto 22px;
+      margin: 16px auto;
       padding: 12px;
       border: 1px solid rgba(109, 36, 147, .16);
       border-radius: 20px;
@@ -169,7 +201,7 @@
       box-shadow: 0 8px 14px rgba(42, 14, 55, .3);
     }
 
-    .navcard[aria-current="page"] {
+    .navcard[aria-current] {
       color: #efffa9;
       border-color: #22102e;
       box-shadow:
@@ -220,15 +252,15 @@
       color: #fff;
     }
 
-    .navcard[aria-current="page"] .ico {
+    .navcard[aria-current] .ico {
       color: #fff;
     }
 
-    .navcard[aria-current="page"]::before {
+    .navcard[aria-current]::before {
       filter: brightness(1.22);
     }
 
-    .navcard[aria-current="page"]::after {
+    .navcard[aria-current]::after {
       filter: saturate(1.18) brightness(1.12);
     }
 
@@ -243,83 +275,6 @@
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-
-    {% else %}
-    .inner-header {
-      background: white;
-      border-bottom: 1px solid #e6ddec;
-      margin-bottom: 22px;
-      font: 16px/1.85 "Yu Gothic Medium", "Meiryo", sans-serif;
-    }
-    .inner-header .nav-panel, .inner-header .brand {
-      max-width: 902px;
-      margin: auto;
-      display: flex;
-    }
-    .inner-header .brand {
-      align-items: center;
-      gap: 10px;
-      height: 104px;
-      position: relative;
-      text-decoration: none;
-      color: #32153f;
-      font-size: 32px;
-      font-weight: 900;
-      line-height: 1.3;
-      letter-spacing: -.06em;
-    }
-    .inner-header .brand span { color: #865297; }
-    .inner-header .brand img { width: 75px; height: 86%; object-fit: contain; }
-    .inner-header .brand small { display: block; color: #432052; font-size: 14px; margin-top: 4px; letter-spacing: 0; }
-    .inner-header .brand::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 0 48%;
-      clip-path: polygon(9% 0,100% 0,100% 100%,0 100%);
-      background: url("{{ '/assets/images/community/saki-front.webp' | relative_url }}") 25% 47% / 100% auto no-repeat;
-    }
-    .inner-header .nav-chips {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(8,1fr);
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .inner-header .navcard {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      color: #523561;
-      font-size: 14px;
-      height: 48px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .inner-header .navcard:hover, .inner-header .navcard[aria-current] {
-      background: #f3eafa;
-      box-shadow: inset 0 -3px #855098;
-    }
-    .inner-header .ico { display: flex; }
-    .inner-header .ico svg { width: 17px; height: 17px; fill: currentColor; }
-    @media (max-width: 850px) {
-      .inner-header .nav-chips { grid-template-columns: repeat(4,1fr); }
-      .inner-header .navcard { height: 42px; font-size: 13px; }
-      .inner-header .brand { height: 80px; font-size: 24px; }
-      .inner-header .brand img { width: 56px; }
-      .inner-header .brand::after { left: 55%; }
-    }
-    @media (max-width: 560px) {
-      .inner-header { margin-bottom: 12px; }
-      .inner-header .brand { height: 72px; font-size: 5vw; gap: 3px; }
-      .inner-header .brand img { width: 14vw; }
-      .inner-header .brand small { font-size: 2.8vw; }
-      .inner-header .brand::after { left: 58%; background-size: auto 310%; background-position: 17% 41%; }
-      .inner-header .navcard { font-size: clamp(11px,3.1vw,14px); gap: 3px; }
-      .inner-header .ico svg { width: 14px; height: 14px; }
-    }
-    {% endif %}
 
     /* ========================================
        本文
@@ -474,9 +429,7 @@
     ======================================== */
 
     @media (max-width: 700px) {
-      {% if page.home_cover %}
       .nav-panel {
-        margin-top: -16px;
         border-radius: 16px;
         padding: 8px;
       }
@@ -518,14 +471,12 @@
         font-size: .78rem;
       }
 
-      {% endif %}
       #pdf-modal-box {
         width: 96vw;
         height: 90vh;
       }
     }
 
-    {% if page.home_cover %}
     @media (max-width: 380px) {
       .navcard .label {
         font-size: .72rem;
@@ -539,7 +490,6 @@
       .navcard .label { font-size: .69rem; letter-spacing: -.03em; }
     }
 
-    {% endif %}
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -553,21 +503,14 @@
 
 <body>
 
-  <header class="{% if page.home_cover %}site-header{% else %}inner-header{% endif %}">
-
-    {% if page.home_cover %}
-    <div class="cover"><div class="logo">
+  <header class="site-header">
+    <a class="cover" href="{{ '/' | relative_url }}">
+      <div class="logo">
         <img src="{{ '/assets/images/site/mascot.png' | relative_url }}" alt="">
         <div><h1>日田市の<em>さき</em>を。</h1><p>日田市議会議員　<b>崎尾亮介</b></p></div>
       </div>
       <div class="ukai" role="img" aria-label="三隈川の鵜飼と日田温泉街を描いたドット絵"></div>
-    </div>
-    {% else %}
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/images/site/mascot.png' | relative_url }}" alt="">
-      <div>日田市の<span>さき</span>を。<small>日田市議会議員　崎尾亮介</small></div>
     </a>
-    {% endif %}
 
     {%- comment -%}
       ページURLから /index.html を除いて、
