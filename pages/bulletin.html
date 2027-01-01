@@ -9,10 +9,24 @@ section_page: true
   {% assign issues = site.data.bulletins.issues | where: "published", true | sort: "number" | reverse %}
   <nav aria-label="広報の種類">
     <button type="button" aria-pressed="true">すべて</button>
+    <button type="button" aria-pressed="false">個人広報</button>
+    <button type="button" aria-pressed="false">地域活動</button>
     <button type="button" aria-pressed="false">会派</button>
     <button type="button" aria-pressed="false">市議会</button>
     <button type="button" aria-pressed="false">議員間討議</button>
   </nav>
+  <div class="sheets">
+<section id="personal"><h2>個人広報</h2><div class="grid">
+<article data-second="{{ '/assets/images/community/saki-back.webp' | relative_url }}"><button aria-label="日田市のさきを。を読む"><img src="{{ '/assets/images/community/saki-front.webp' | relative_url }}" alt="日田市のさきを。の表紙"></button><div><small>市政活動報告</small><h3>日田市のさきを。</h3><small>紙面のねらい</small><p>議会で何を問い、市や関係機関がどう動き、何が課題として残ったのか。教育・地域医療・防災の取組を、色分けした年表で追えるようにしました。</p><button class="read">表・裏を読む　›</button></div></article>
+
+<article data-second="{{ '/assets/images/community/report-back.webp' | relative_url }}"><button aria-label="地域での実践と市政活動を読む"><img src="{{ '/assets/images/community/report-front.webp' | relative_url }}" alt="地域での実践と市政活動の表紙"></button><div><small>市政活動報告 2023–2027</small><h3>地域での実践と市政活動</h3><small>紙面のねらい</small><p>子どもが新しいことに挑戦できる場を、地域でどうつくるか。育友会での実践と、議会で取り上げた４つの重点課題を分けて紹介しました。</p><button class="read">表・裏を読む　›</button></div></article>
+</div></section><section id="community"><h2>地域活動の広報物</h2><p>育友会や地域の活動で私が制作した広報物です。議員活動とは分けて紹介しています。</p><div class="grid">
+<article data-second="{{ '/assets/images/community/festa-back.webp' | relative_url }}"><button aria-label="遊んで学ぶ体験フェスタを読む"><img src="{{ '/assets/images/community/festa-front.webp' | relative_url }}" alt="遊んで学ぶ体験フェスタの表紙"></button><div><small>三和小学校育友会｜2026年11月</small><h3>遊んで学ぶ体験フェスタ</h3><small>企画のねらい</small><p>ゲームや外遊びを楽しみに来た子どもたちが、身を守る方法にも出会えるように。少林拳の防犯講座と、親子でネットの安全を学ぶ体験を組み込みました。</p><button class="read">表・裏を読む　›</button></div></article>
+
+<article data-second="{{ '/assets/pdf/community/miwa.pdf' | relative_url }}"><button aria-label="防災かわら版　三和を読む"><img src="{{ '/assets/images/community/miwa.jpg' | relative_url }}" alt="防災かわら版　三和の表紙"></button><div><small>三和小学校区｜地域防災</small><h3>防災かわら版　三和</h3><small>企画のねらい</small><p>水圧でドアが開きにくくなる体験と、避難所で使える広さを知る体験。避難する前と避難した後の両方を、親子で考えるきっかけにしました。</p><button class="read">紙面を読む　›</button></div></article>
+</div></section><div class="notice">紙面の制度や日程は制作当時のものです。掲載イベントは終了しています。</div>
+<dialog aria-labelledby="sheet-caption"><div id="sheet-caption"></div><div class="tools"><button id="sheet-prev">表面</button><button id="sheet-next">裏面</button><a download="防災かわら版三和.pdf">PDF保存</a><button id="sheet-zoom">拡大 ＋</button><button id="sheet-closeBtn">閉じる ×</button></div><div class="pane"><img alt=""></div></dialog>
+</div>
   <div id="party">
     <h3>市政クラブ議会だより</h3>
     <p>日田市議会 市政クラブ発行。各号の３ページにある崎尾亮介の寄稿を紹介します。</p>
@@ -98,15 +112,97 @@ section_page: true
 :is(#party,#discussion-list) .entry{grid-template-columns:28% minmax(0,1fr);padding:11px;gap:12px}
 :is(#party,#discussion-list) .entry strong{font-size:15px}
 }
+.club .sheets button,.club .sheets a{cursor:pointer;font:inherit;font-size:14px;border:1px solid #d6c9df;padding:6px 16px;border-radius:25px;color:#512273;background:white;text-decoration:none}
+.club .sheets button[aria-pressed=true],.club .sheets button:hover{background:#50256c;color:white}
+.club .sheets section{--ink:#522177;--tint:#f3eef9}
+.club .sheets section+section{--ink:#08665b;--tint:#e6f5ef}
+.club .sheets h2{font-size:20px;color:var(--ink);border-left:5px solid;padding-left:12px;line-height:1.3;margin:24px 0 10px}
+.club .sheets p{margin:6px 0 14px}
+.club .sheets .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.club .sheets article{display:grid;grid-template-columns:38% 1fr;gap:17px;background:white;padding:17px;border:1px solid #e8e3ec;box-shadow:0 3px 10px #38254608;border-radius:14px;align-items:center}
+.club .sheets article button{padding:0;border:none;border-radius:0;display:block}
+.club .sheets article img{width:100%;display:block;box-shadow:0 3px 10px #30243e27}
+.club .sheets article button:hover img{outline:2px solid var(--ink)}
+.club .sheets small{color:var(--ink);font-weight:bold}
+.club .sheets h3{font-size:18px;margin:3px 0 10px;line-height:1.45;text-wrap:balance}
+.club .sheets article p{font-size:14px;line-height:1.7;margin:5px 0 12px}
+.club .sheets article button.read{color:var(--ink);background:var(--tint);padding:7px 14px;border-radius:7px;font-weight:bold}
+.club .sheets article button.read:hover{background:var(--ink);color:white}
+.club .sheets dialog{width:min(940px,97vw);border:0;padding:0;border-radius:10px;color:inherit}
+.club .sheets dialog::backdrop{background:#1e122bcb}
+.club .sheets .tools{padding:10px;justify-content:center}
+.club .sheets .pane{overflow:auto;max-height:73vh;background:#e9e7ed}
+.club .sheets .pane img{display:block;width:100%;margin:auto}
+.club .sheets .pane.big img{width:1450px}
+.club .sheets button:disabled{opacity:.4;cursor:default}
+.club .sheets #sheet-caption{font-weight:bold;text-align:center;padding:10px 0 0}
+.club .sheets .notice{margin-top:20px;color:#6a6278;font-size:13px}
+
+@media(max-width:850px){.club .sheets .grid{grid-template-columns:1fr}
+.club .sheets article{grid-template-columns:min(34%,185px) 1fr}
+}
+@media(max-width:520px){.club .sheets .tools>*{padding:6px 10px;font-size:13px}
+.club .sheets article{padding:12px;gap:12px}
+.club .sheets h3{font-size:16px}
+.club .sheets article p{font-size:13px}
+.club .sheets .tools{gap:5px}
+.club .sheets h2{font-size:18px}
+}
+
+
+.club .sheets {font:15px/1.75 "Yu Gothic",Meiryo,sans-serif;color:#30263d}
+.club .sheets img {height:auto;max-width:none}
+.club .sheets .tools {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.club .sheets .pane {overscroll-behavior:contain}
+.club .sheets [hidden] {display:none}
+html:has(.sheets dialog[open]),body:has(.sheets dialog[open]) {overflow:hidden}
+@media(max-width:520px){.club nav button{padding:6px 10px;font-size:13px}}
 </style>
 <script>
 (() => {
   const filters = document.querySelectorAll('.club nav button');
   filters.forEach((button, index) => button.addEventListener('click', () => {
     filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    ['party', 'city', 'discussion-list'].forEach((id, i) => {
+    ['personal', 'community', 'party', 'city', 'discussion-list'].forEach((id, i) => {
       document.getElementById(id).hidden = index !== 0 && index !== i + 1;
     });
+    document.querySelector(".sheets .notice").hidden = index > 2;
   }));
+
+  const sheets = document.querySelector('.club .sheets');
+  const viewer = sheets.querySelector('dialog');
+  const pane = viewer.querySelector('.pane');
+  const image = pane.querySelector('img');
+  const [front, back, zoom, close] = viewer.querySelectorAll('button');
+  const download = viewer.querySelector('a');
+  sheets.querySelectorAll('article').forEach(card => {
+    const title = card.querySelector('h3').textContent;
+    const second = card.dataset.second;
+    const single = second.endsWith('.pdf');
+    function show(reverse) {
+      pane.classList.remove('big');
+      zoom.textContent = '拡大 ＋';
+      pane.scrollTo(0, 0);
+      image.src = reverse ? second : card.querySelector('img').src;
+      image.alt = title + (reverse ? ' 裏面' : ' 表面');
+      front.setAttribute('aria-pressed', String(!reverse));
+      back.setAttribute('aria-pressed', String(reverse));
+    }
+    card.querySelectorAll('button').forEach(button => button.onclick = () => {
+      viewer.querySelector('#sheet-caption').textContent = title;
+      front.hidden = back.hidden = single;
+      download.hidden = !single;
+      if (single) download.href = second;
+      front.onclick = () => show(false);
+      back.onclick = () => show(true);
+      show(false);
+      viewer.showModal();
+    });
+  });
+  zoom.onclick = () => {
+    zoom.textContent = pane.classList.toggle('big') ? '縮小 −' : '拡大 ＋';
+    pane.scrollTo(0, 0);
+  };
+  close.onclick = () => viewer.close();
 })();
 </script>
