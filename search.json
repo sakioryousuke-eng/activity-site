@@ -56,7 +56,8 @@ permalink: /search.json
   {%- if pdf_raw != "" -%}{%- assign pdf_url = base | append: pdf_raw -%}{%- endif -%}
   {%- assign image_url = nil -%}
   {%- if p.images and p.images.size > 0 -%}
-    {%- assign image_url = p.images[0] | relative_url -%}
+    {%- assign original_image = p.images[0] -%}
+    {%- assign image_url = site.data.activity_thumbnails.thumbnails[original_image] | default: original_image | relative_url -%}
   {%- endif -%}
   {%- unless first -%},{%- endunless -%}
   {
@@ -113,17 +114,20 @@ permalink: /search.json
 {%- comment -%} 5) _data/promises.yml（公約） {%- endcomment -%}
 {%- if site.data.promises -%}
   {%- assign promises = site.data.promises.promises | default: site.data.promises -%}
+  {%- assign slugs = 'experience-gift,license-return-support,school-outside-support,citizen-voices' | split: ',' -%}
   {%- for p in promises -%}
-    {%- assign promise_path = "/pages/promise.html#id-" | append: p.id -%}
+    {%- assign promise_index = p.id | minus: 1 -%}
+    {%- assign promise_path = '/pages/promises/' | append: slugs[promise_index] | append: '.html' -%}
+    {%- assign detail = site.pages | where: 'url', promise_path | first -%}
     {%- assign promise_url = base | append: promise_path -%}
     {%- assign pdf_raw = p.pdf | default: p.link | default: "" -%}
     {%- assign pdf_url = "" -%}
     {%- if pdf_raw != "" -%}{%- assign pdf_url = base | append: pdf_raw -%}{%- endif -%}
-    {%- capture promise_body -%}{{ p.detail | default: "" }} {{ p.status | default: "" }}{%- endcapture -%}
+    {%- capture promise_body -%}{{ p.detail | default: "" }} {{ p.original_promise }} {{ detail.content | split: "<style" | first | split: "</nav>" | shift | join: " " | strip_html | normalize_whitespace }}{%- endcapture -%}
     {%- unless first -%},{%- endunless -%}
     {
       "type": "promise",
-      "title": {{ p.title | default: "" | jsonify }},
+      "title": {% if p.id == 4 %}"市民の声"{% else %}{{ p.title | default: "" | jsonify }}{% endif %},
       "url": {{ promise_url | jsonify }},
       "date": "",
       "information_checked": {{ p.information_checked | default: "" | jsonify }},
@@ -170,4 +174,90 @@ permalink: /search.json
   {%- endfor -%}
 {%- endif -%}
 
+{%- comment -%} 公開中の図解と本文だけを収録する。 {%- endcomment -%}
+{%- assign topics_index = site.pages | where: "path", "pages/topics.html" | first -%}
+{%- assign topics = site.topics | where: "published", true | sort: "order" -%}
+{%- for topic in topics -%}
+  {%- capture text -%}
+    {{ topic.conclusion }}
+    {% for diagram in topic.diagrams %} {{ diagram.alt }} {{ diagram.caption }} {% endfor %}
+    {{ topic.content | strip_html }}
+  {%- endcapture -%}
+  ,{
+    "type":"topic","title":{{ topic.title | jsonify }},"url":{{ topic.url | relative_url | jsonify }},
+    "date":{{ topic.updated | slice: 0,7 | jsonify }},
+    "excerpt":{{ topics_index.summaries[topic.slug] | default: topic.conclusion | jsonify }},
+    "content":{{ text | normalize_whitespace | jsonify }}
+  }
+{%- endfor -%}
+
+{%- assign bulletin = site.pages | where: "path", "pages/bulletin.html" | first -%}
+{%- assign cards = bulletin.content | split: '<article id="sheet-' -%}
+{%- for card in cards offset:1 -%}
+  {%- assign key = card | split: '"' | first -%}
+  {%- assign sheet = card | split: '</article>' | first -%}
+  {%- assign title = sheet | split: '<h3>' | last | split: '</h3>' | first -%}
+  {%- assign kind = sheet | split: '<small>' | last | split: '</small>' | first -%}
+  {%- assign category = '個人広報' -%}
+  {%- if sheet contains '企画のねらい' -%}{%- assign category = '地域活動' -%}{%- endif -%}
+  ,{
+    "type":"bulletin","title":{{ title | jsonify }},
+    "url":{{ bulletin.url | append: '#sheet-' | append: key | relative_url | jsonify }},
+    "categories":[{{ category | jsonify }},{{ kind | jsonify }}],
+    "excerpt":{{ sheet | split: '<p>' | last | split: '</p>' | first | strip_html | jsonify }}
+  }
+{%- endfor -%}
+{%- assign club = site.data.bulletins.issues | where: 'published', true -%}
+{%- assign issues = club | concat: site.data.council_issues -%}
+{%- for issue in issues -%}
+  {%- if issue.cover -%}
+    {%- assign series = '会派広報 市政クラブ議会だより' -%}
+    {%- assign anchor = '#club-' -%}
+  {%- else -%}
+    {%- assign series = 'ひた市議会だより' -%}
+    {%- assign anchor = '#council-' -%}
+  {%- endif -%}
+  {%- capture label -%}{{ series }} 第{{ issue.number }}号{% if issue.page %} 崎尾亮介の一般質問{% endif %}{%- endcapture -%}
+  ,{
+    "type":"bulletin","title":{{ issue.title | jsonify }},
+    "url":{{ bulletin.url | append: anchor | append: issue.number | relative_url | jsonify }},
+    "month":{{ issue.issued | jsonify }},
+    "excerpt":{{ label | append: ' ' | append: issue.summary | strip | jsonify }}
+  }
+{%- endfor -%}
+{%- assign discussion = site.pages | where: "path", "pages/discussion-school.html" | first -%}
+{%- if discussion -%}
+  ,{
+    "type":"bulletin","title":{{ discussion.title | jsonify }},"url":{{ discussion.url | relative_url | jsonify }},
+    "month":{{ discussion.content | split: '<article><small>' | last | split: '　' | first | jsonify }},
+    "excerpt":{{ discussion.content | split: '<div class="lead">' | last | split: '</div>' | first | split: '</h2>' | last | strip_html | jsonify }},
+    "content":{{ discussion.content | split: '<article>' | last | split: '<script' | first | split: '{%' | first | strip_html | normalize_whitespace | jsonify }}
+  }
+{%- endif -%}
+
+{%- comment -%} 視察の親カード単位で、入れ子の所感も含めて索引化する。 {%- endcomment -%}
+{%- assign visits = site.pages | where: "path", "pages/visits.html" | first -%}
+{%- assign groups = visits.content | split: '<section style=' -%}
+{%- for group in groups offset:1 -%}
+  {%- assign category = group | split: '<h2>' | last | split: '</h2>' | first | strip_html -%}
+  {%- assign entries = group | split: '</section>' | first | split: '<details id="visit-' -%}
+  {%- for entry in entries offset:1 -%}
+    {%- assign key = entry | split: '"' | first -%}
+    {%- assign heading = entry | split: '</summary>' | first -%}
+    {%- assign title = heading | split: '<strong>' | last | split: '</strong>' | first -%}
+    {%- assign place = heading | split: '<small>' | last | split: '</small>' | first -%}
+    {%- assign month = '' -%}
+    {%- if heading contains '<time>' -%}
+      {%- assign month = heading | split: '<time>' | last | split: '</time>' | first -%}
+    {%- endif -%}
+    ,{
+      "type":"visit","title":{{ title | jsonify }},
+      "url":{{ visits.url | append: '#visit-' | append: key | relative_url | jsonify }},
+      "month":{{ month | jsonify }},"categories":[{{ category | jsonify }}],
+      "excerpt":{{ place | jsonify }},
+      "content":{{ entry | remove_first: heading | split: '<script' | first | strip_html | normalize_whitespace | jsonify }},
+      "tags":[{{ heading | split: '<i>' | last | split: '</i>' | first | jsonify }}]
+    }
+  {%- endfor -%}
+{%- endfor -%}
 ]

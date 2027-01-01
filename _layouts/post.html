@@ -36,6 +36,17 @@ layout: default
     {{ content | replace: duplicate_body_image, "" }}
   </div>
 
+  {% assign related_slug = page.priority | default: site.data.activity_relations.relations[page.path] %}
+  {% if related_slug %}
+    {% assign related_priority = site.data.priorities.priorities | where: 'slug', related_slug | first %}
+    {% if related_priority.detail_url %}
+      {% assign related_href = related_priority.detail_url | relative_url %}
+      {% unless content contains related_priority.detail_url %}
+        <p><a href="{{ related_href }}">関連する重点課題｜{{ related_priority.title | escape }}</a></p>
+      {% endunless %}
+    {% endif %}
+  {% endif %}
+
   <style>
     /* Apps Script が本文先頭に入れる「![main](...)」を非表示にして重複や❓を防ぐ */
     .post-body img[alt="main"]{ display:none; }

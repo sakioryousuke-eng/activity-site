@@ -5,11 +5,8 @@ permalink: /pages/search.html
 ---
 
 <section class="site-search" aria-labelledby="site-search-title">
-  <header class="site-search__heading">
-    <p class="site-search__eyebrow">SITE SEARCH</p>
-    <h1 id="site-search-title">サイト内検索</h1>
-    <p>重点課題・公約・活動・一般質問を横断して探せます。</p>
-  </header>
+  <link rel="stylesheet" href="{{ '/assets/css/activity-lists.css' | relative_url }}">
+  <header class="record-heading"><h1 id="site-search-title">サイト内検索</h1></header>
 
   <form class="site-search__panel" role="search" onsubmit="return false;">
     <label class="site-search__label" for="search-input">検索キーワード</label>
@@ -20,19 +17,23 @@ permalink: /pages/search.html
       </svg>
       <input id="search-input" type="search" placeholder="キーワードを入力"
              autocomplete="off" inputmode="search">
+      <button type="button" id="search-clear">クリア</button>
     </div>
   </form>
 
   <div class="site-search__filters" role="group" aria-label="検索結果の種別">
     <button type="button" data-filter="all" aria-pressed="true">すべて <span data-count="all">(0)</span></button>
     <button type="button" data-filter="priority" aria-pressed="false">重点課題 <span data-count="priority">(0)</span></button>
-    <button type="button" data-filter="activity" aria-pressed="false">活動 <span data-count="activity">(0)</span></button>
-    <button type="button" data-filter="question" aria-pressed="false">一般質問 <span data-count="question">(0)</span></button>
     <button type="button" data-filter="promise" aria-pressed="false">公約 <span data-count="promise">(0)</span></button>
+    <button type="button" data-filter="question" aria-pressed="false">一般質問 <span data-count="question">(0)</span></button>
+    <button type="button" data-filter="activity" aria-pressed="false">活動 <span data-count="activity">(0)</span></button>
+    <button type="button" data-filter="topic" aria-pressed="false">気になる話 <span data-count="topic">(0)</span></button>
+    <button type="button" data-filter="bulletin" aria-pressed="false">広報 <span data-count="bulletin">(0)</span></button>
+    <button type="button" data-filter="visit" aria-pressed="false">行政視察 <span data-count="visit">(0)</span></button>
   </div>
 
   <p id="search-meta" class="site-search__meta" aria-live="polite">
-    重点課題・公約・活動・一般質問から検索できます。
+    検索データを読み込んでいます。
   </p>
   <div id="search-results" class="site-search__results" aria-busy="true"></div>
 
@@ -43,58 +44,17 @@ permalink: /pages/search.html
   .site-search {
     position: relative;
     max-width: 1050px;
-    margin: 2rem auto;
-    padding: 0 16px;
+    margin: 0 auto;
     color: #21152a;
+    overflow-wrap: anywhere;
   }
-
-  .site-search__heading {
-    position: relative;
-    margin-bottom: 1.2rem;
-    padding: .15rem 0 .85rem 1rem;
-    border-left: 5px solid #6d2493;
+  .site-search__input-wrap { display:flex; gap:6px; }
+  #search-input { min-width:0; box-sizing:border-box; }
+  #search-clear {
+    flex:none; padding:0 .6rem; border:1px solid #82609a; border-radius:10px;
+    background:white; color:#542172; font:inherit; font-size:14px; cursor:pointer;
   }
-
-  .site-search__heading::before,
-  .site-search__heading::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    height: 3px;
-  }
-
-  .site-search__heading::before {
-    left: 1rem;
-    width: 86px;
-    background: #b5d334;
-  }
-
-  .site-search__heading::after {
-    left: 106px;
-    width: 28px;
-    background: #f5a623;
-    transform: skewX(-28deg);
-  }
-
-  .site-search__eyebrow {
-    margin: 0 0 .18rem;
-    color: #6d2493;
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: .13em;
-  }
-
-  .site-search__heading h1 {
-    margin: 0;
-    color: #4d176e;
-    font-size: clamp(1.7rem, 4vw, 2.25rem);
-  }
-
-  .site-search__heading > p:last-child {
-    margin: .45rem 0 0;
-    color: #665b6c;
-    line-height: 1.7;
-  }
+  .search-result__content { min-width:0; }
 
   .site-search__panel {
     position: relative;
@@ -187,7 +147,7 @@ permalink: /pages/search.html
     min-height: 39px;
     padding: .48rem .78rem;
     border: 1px solid #ab96bb;
-    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    border-radius:20px;
     background: #fff;
     color: #4d176e;
     font: inherit;
@@ -426,24 +386,21 @@ permalink: /pages/search.html
   }
 
   @media (max-width: 600px) {
-    .site-search {
-      margin: 1.35rem auto;
-      padding: 0 12px;
-    }
-
     .site-search__panel {
       padding: .8rem;
     }
 
     .site-search__filters {
-      gap: 5px;
-      padding: .5rem;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:5px;
+      padding:.4rem;
     }
 
     .site-search__filters button {
       flex: 1 1 auto;
       min-height: 40px;
-      padding: .43rem .55rem;
+      padding: .43rem 1px;
       font-size: .82rem;
     }
 
@@ -452,7 +409,7 @@ permalink: /pages/search.html
     }
 
     .search-result--has-thumb .search-result__layout {
-      grid-template-columns: 84px minmax(0, 1fr);
+      grid-template-columns: 22% minmax(0, 1fr);
       gap: .7rem;
     }
 
@@ -494,11 +451,13 @@ permalink: /pages/search.html
   const FILTER_LABELS = {
     all: "すべて",
     priority: "重点課題",
-    activity: "活動",
+    promise: "公約",
     question: "一般質問",
-    promise: "公約"
+    activity: "活動",
+    topic: "気になる話",
+    bulletin: "広報",
+    visit: "行政視察"
   };
-  const TYPE_LABELS = Object.assign({ site: "サイト案内" }, FILTER_LABELS);
   const FILTER_KEYS = Object.keys(FILTER_LABELS);
   const $input = document.getElementById("search-input");
   const $meta = document.getElementById("search-meta");
@@ -567,16 +526,12 @@ permalink: /pages/search.html
   }
 
   function resultType(item) {
-    if (item.type === "site") return "site";
-    if (item.type === "post" || item.type === "activity") return "activity";
-    if (item.type === "priority") return "priority";
-    if (item.type === "question") return "question";
-    if (item.type === "promise") return "promise";
-    return "other";
+    return item.type === "post" ? "activity" : item.type;
   }
 
   function searchableText(item) {
     return normalizeText([
+      FILTER_LABELS[resultType(item)], item.month, item.date,
       item.title,
       item.excerpt,
       item.content,
@@ -590,7 +545,7 @@ permalink: /pages/search.html
     const title = normalizeText(item.title);
     const tags = toList(item.tags).map(normalizeText);
     const categories = toList(item.categories).map(normalizeText);
-    const summary = normalizeText((item.excerpt || "") + " " + (item.content || ""));
+    const summary = normalizeText(item.excerpt);
     let score = 0;
 
     if (title === query) score += 1200;
@@ -598,24 +553,26 @@ permalink: /pages/search.html
     else if (title.includes(query)) score += 600;
 
     tokens.forEach(token => {
-      if (title.includes(token)) score += 110;
+      if (title.includes(token)) score += 200;
       if (tags.some(tag => tag === token)) score += 80;
       else if (tags.some(tag => tag.includes(token))) score += 45;
       if (categories.some(category => category === token)) score += 70;
       else if (categories.some(category => category.includes(token))) score += 40;
-      if (summary.includes(token)) score += 8;
+      if (summary.includes(token)) score += 25;
     });
 
     return score;
   }
 
   function dateValue(item) {
-    const value = Date.parse(item.date || "");
+    const month = (item.month || "").replace(/^(\d+)年(\d+)月$/, (_, y, m) => y + "-" + m.padStart(2, "0"));
+    const value = Date.parse(item.date || month);
     return Number.isNaN(value) ? 0 : value;
   }
 
   function updateFilterButtons(list) {
-    const counts = { all: list.length, priority: 0, activity: 0, question: 0, promise: 0 };
+    const counts = Object.fromEntries(FILTER_KEYS.map(key => [key, 0]));
+    counts.all = list.length;
     list.forEach(item => {
       const type = resultType(item);
       if (Object.prototype.hasOwnProperty.call(counts, type)) counts[type] += 1;
@@ -637,12 +594,14 @@ permalink: /pages/search.html
     if (type === "activity") return "活動を見る";
     if (type === "question") return "一般質問を見る";
     if (type === "promise") return "公約を見る";
-    return "ページを見る";
+    if (type === "visit") return "視察・研修を見る";
+    if (type === "bulletin") return "広報を見る";
+    return "記事を見る";
   }
 
   function renderResult(item, tokens) {
     const type = resultType(item);
-    const typeLabel = TYPE_LABELS[type] || "情報";
+    const typeLabel = FILTER_LABELS[type] || "情報";
     const pageUrl = normalizeUrl(item.url);
     const pdfUrl = normalizeUrl(item.pdf);
     const imageUrl = normalizeUrl(item.image);
@@ -656,8 +615,8 @@ permalink: /pages/search.html
     const thumb = hasThumb
       ? '<div class="search-result__thumb"><img src="' + escapeHtml(imageUrl) + '" alt="" loading="lazy" decoding="async"></div>'
       : "";
-    const dateHtml = date
-      ? '<time datetime="' + escapeHtml(date) + '">' + escapeHtml(date) + "</time>"
+    const dateHtml = item.month ? "<span>" + escapeHtml(item.month) + "</span>" : date
+      ? '<time datetime="' + escapeHtml(date) + '">' + escapeHtml(date.replace(/^(\d{4})-0?(\d+)(?:-0?(\d+))?$/, (_, y, m, d) => y + "年" + m + "月" + (d ? d + "日" : ""))) + "</time>"
       : "";
     const statusHtml = status
       ? '<span class="search-result__status">' + escapeHtml(status) + "</span>"
@@ -700,13 +659,13 @@ permalink: /pages/search.html
     if (!visible.length) {
       $results.innerHTML =
         '<div class="site-search__empty"><p>該当する情報が見つかりませんでした。</p>' +
-        '<p>検索語を減らす、別の言葉で検索する、またはタグから探してみてください。</p></div>';
+        '<p>検索語を減らすか、カテゴリーを「すべて」に切り替えてみてください。</p></div>';
     } else {
       $results.innerHTML = visible.map(item => renderResult(item, tokens)).join("");
     }
 
     const filterText = activeFilter === "all" ? "" : "・" + FILTER_LABELS[activeFilter];
-    $meta.textContent = "「" + rawQuery + "」の結果" + filterText + "：" + visible.length + "件";
+    $meta.textContent = rawQuery ? "「" + rawQuery + "」の結果" + filterText + "：" + visible.length + "件" : FILTER_LABELS[activeFilter] + "：" + visible.length + "件";
   }
 
   function readUrlState() {
@@ -735,10 +694,13 @@ permalink: /pages/search.html
     if (updateUrl) writeUrlState(false);
 
     if (!query) {
-      MATCHES = [];
+      MATCHES = INDEX;
       updateFilterButtons(INDEX);
-      $results.innerHTML = "";
-      $meta.textContent = "重点課題・公約・活動・一般質問から検索できます。";
+      if (activeFilter !== "all") renderMatches("", []);
+      else {
+        $results.innerHTML = "";
+        $meta.textContent = "スペースで区切ると、すべての語を含む記事を探せます。";
+      }
       return;
     }
 
@@ -763,13 +725,16 @@ permalink: /pages/search.html
   $filterButtons.forEach(button => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter || "all";
-      updateFilterButtons($input.value.trim() ? MATCHES : INDEX);
       writeUrlState(true);
-      if ($input.value.trim()) {
-        const tokens = normalizeText($input.value).trim().split(/\s+/).filter(Boolean);
-        renderMatches($input.value.trim(), tokens);
-      }
+      if (loaded) runSearch(false);
     });
+  });
+
+  document.getElementById("search-clear").addEventListener("click", () => {
+    $input.value = "";
+    activeFilter = "all";
+    $input.focus();
+    if (loaded) runSearch(true);
   });
 
   $input.addEventListener("input", () => {
@@ -794,7 +759,13 @@ permalink: /pages/search.html
     })
     .then(data => {
       if (!Array.isArray(data)) throw new Error("検索データが配列ではありません。");
-      INDEX = data;
+      const unique = new Map();
+      for (const item of data) {
+        if (!item.title || !item.url || !FILTER_KEYS.includes(resultType(item))) continue;
+        const key = normalizeUrl(item.url);
+        if (!unique.has(key)) unique.set(key, item);
+      }
+      INDEX = Array.from(unique.values());
       loaded = true;
       $results.setAttribute("aria-busy", "false");
       runSearch(false);
