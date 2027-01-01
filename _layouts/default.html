@@ -64,97 +64,9 @@
        サイトヘッダー
     ======================================== */
 
+    {% if page.home_cover %}
     .site-header {
       padding: 0;
-    }
-
-    .site-hero {
-      position: relative;
-      min-height: 300px;
-      overflow: hidden;
-      background-color: var(--site-purple);
-      background-image:
-        url("{{ '/assets/images/site/header-bg.jpg' | relative_url }}");
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: cover;
-    }
-
-    .site-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(47, 12, 65, .22) 0%,
-          rgba(47, 12, 65, .05) 55%,
-          rgba(47, 12, 65, .12) 100%
-        );
-      pointer-events: none;
-    }
-
-    .site-hero-inner {
-      position: relative;
-      z-index: 1;
-      width: min(1100px, calc(100% - 32px));
-      min-height: 300px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .site-brand {
-      position: relative;
-      z-index: 2;
-      display: inline-block;
-      max-width: 680px;
-      color: #fff;
-      text-decoration: none;
-      text-shadow: 0 3px 12px rgba(35, 7, 48, .35);
-    }
-
-    .site-brand-name {
-      display: block;
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 4.2rem);
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: .04em;
-    }
-
-    .site-brand-subtitle {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 8px 16px;
-      border: 1px solid rgba(255, 255, 255, .45);
-      border-radius: 999px;
-      background: rgba(62, 17, 83, .40);
-      font-size: clamp(.95rem, 2vw, 1.3rem);
-      font-weight: 700;
-      letter-spacing: .12em;
-      backdrop-filter: blur(3px);
-    }
-
-    .site-mascot-wrap {
-      position: relative;
-      z-index: 2;
-      align-self: flex-end;
-      flex: 0 0 auto;
-      width: min(35vw, 300px);
-      line-height: 0;
-    }
-
-    .site-mascot {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 285px;
-      object-fit: contain;
-      object-position: bottom center;
-      filter: drop-shadow(0 8px 10px rgba(33, 9, 46, .25));
     }
 
     /* ========================================
@@ -332,6 +244,83 @@
       text-overflow: ellipsis;
     }
 
+    {% else %}
+    .inner-header {
+      background: white;
+      border-bottom: 1px solid #e6ddec;
+      margin-bottom: 22px;
+      font: 16px/1.85 "Yu Gothic Medium", "Meiryo", sans-serif;
+    }
+    .inner-header .nav-panel, .inner-header .brand {
+      max-width: 902px;
+      margin: auto;
+      display: flex;
+    }
+    .inner-header .brand {
+      align-items: center;
+      gap: 10px;
+      height: 104px;
+      position: relative;
+      text-decoration: none;
+      color: #32153f;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -.06em;
+    }
+    .inner-header .brand span { color: #865297; }
+    .inner-header .brand img { width: 75px; height: 86%; object-fit: contain; }
+    .inner-header .brand small { display: block; color: #432052; font-size: 14px; margin-top: 4px; letter-spacing: 0; }
+    .inner-header .brand::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 48%;
+      clip-path: polygon(9% 0,100% 0,100% 100%,0 100%);
+      background: url("{{ '/assets/images/community/saki-front.webp' | relative_url }}") 25% 47% / 100% auto no-repeat;
+    }
+    .inner-header .nav-chips {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(8,1fr);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .inner-header .navcard {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #523561;
+      font-size: 14px;
+      height: 48px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .inner-header .navcard:hover, .inner-header .navcard[aria-current] {
+      background: #f3eafa;
+      box-shadow: inset 0 -3px #855098;
+    }
+    .inner-header .ico { display: flex; }
+    .inner-header .ico svg { width: 17px; height: 17px; fill: currentColor; }
+    @media (max-width: 850px) {
+      .inner-header .nav-chips { grid-template-columns: repeat(4,1fr); }
+      .inner-header .navcard { height: 42px; font-size: 13px; }
+      .inner-header .brand { height: 80px; font-size: 24px; }
+      .inner-header .brand img { width: 56px; }
+      .inner-header .brand::after { left: 55%; }
+    }
+    @media (max-width: 560px) {
+      .inner-header { margin-bottom: 12px; }
+      .inner-header .brand { height: 72px; font-size: 5vw; gap: 3px; }
+      .inner-header .brand img { width: 14vw; }
+      .inner-header .brand small { font-size: 2.8vw; }
+      .inner-header .brand::after { left: 58%; background-size: auto 310%; background-position: 17% 41%; }
+      .inner-header .navcard { font-size: clamp(11px,3.1vw,14px); gap: 3px; }
+      .inner-header .ico svg { width: 14px; height: 14px; }
+    }
+    {% endif %}
+
     /* ========================================
        本文
     ======================================== */
@@ -485,41 +474,7 @@
     ======================================== */
 
     @media (max-width: 700px) {
-      .site-hero {
-        min-height: 240px;
-        background-position: center center;
-      }
-
-      .site-hero-inner {
-        width: calc(100% - 24px);
-        min-height: 240px;
-        gap: 6px;
-      }
-
-      .site-brand {
-        max-width: 67%;
-      }
-
-      .site-brand-name {
-        font-size: clamp(1.7rem, 8vw, 2.7rem);
-        line-height: 1.14;
-      }
-
-      .site-brand-subtitle {
-        margin-top: 12px;
-        padding: 6px 10px;
-        font-size: .82rem;
-        letter-spacing: .08em;
-      }
-
-      .site-mascot-wrap {
-        width: min(38vw, 180px);
-      }
-
-      .site-mascot {
-        max-height: 210px;
-      }
-
+      {% if page.home_cover %}
       .nav-panel {
         margin-top: -16px;
         border-radius: 16px;
@@ -563,19 +518,17 @@
         font-size: .78rem;
       }
 
+      {% endif %}
       #pdf-modal-box {
         width: 96vw;
         height: 90vh;
       }
     }
 
+    {% if page.home_cover %}
     @media (max-width: 380px) {
       .navcard .label {
         font-size: .72rem;
-      }
-
-      .site-brand-name {
-        font-size: 1.6rem;
       }
     }
 
@@ -586,6 +539,7 @@
       .navcard .label { font-size: .69rem; letter-spacing: -.03em; }
     }
 
+    {% endif %}
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -599,7 +553,7 @@
 
 <body>
 
-  <header class="site-header">
+  <header class="{% if page.home_cover %}site-header{% else %}inner-header{% endif %}">
 
     {% if page.home_cover %}
     <div class="cover"><div class="logo">
@@ -609,30 +563,10 @@
       <div class="ukai" role="img" aria-label="三隈川の鵜飼と日田温泉街を描いたドット絵"></div>
     </div>
     {% else %}
-    <div class="site-hero">
-      <div class="site-hero-inner">
-
-        <a class="site-brand" href="{{ '/' | relative_url }}">
-          <span class="site-brand-name">
-            崎尾亮介<br>
-            ホームページ
-          </span>
-
-          <span class="site-brand-subtitle">
-            日田市議会議員
-          </span>
-        </a>
-
-        <div class="site-mascot-wrap" aria-hidden="true">
-          <img
-            class="site-mascot"
-            src="{{ '/assets/images/site/mascot.png' | relative_url }}"
-            alt=""
-          >
-        </div>
-
-      </div>
-    </div>
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/site/mascot.png' | relative_url }}" alt="">
+      <div>日田市の<span>さき</span>を。<small>日田市議会議員　崎尾亮介</small></div>
+    </a>
     {% endif %}
 
     {%- comment -%}
@@ -662,7 +596,7 @@
           <a
             class="navcard navcard--profile"
             href="{{ priorities_url }}"
-            {% if here == priorities_url %}aria-current="page"{% endif %}
+            {% if here == priorities_url %}aria-current="page"{% elsif page.url contains '/pages/priorities/' %}aria-current="true"{% endif %}
           >
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 1h4v2.2A9 9 0 0 1 20.8 10H23v4h-2.2a9 9 0 0 1-6.8 6.8V23h-4v-2.2A9 9 0 0 1 3.2 14H1v-4h2.2A9 9 0 0 1 10 3.2V1Zm2 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"></path></svg></span>
             <span class="label">重点課題</span>
@@ -673,7 +607,7 @@
           <a
             class="navcard navcard--promise"
             href="{{ promise_url }}"
-            {% if here == promise_url %}aria-current="page"{% endif %}
+            {% if here == promise_url %}aria-current="page"{% elsif page.url contains '/pages/promises/' %}aria-current="true"{% endif %}
           >
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2h3v20H4V2Zm4 2h12l-3 4 3 4H8V4Z"></path></svg></span>
             <span class="label">公約</span>
@@ -695,7 +629,7 @@
           <a
             class="navcard navcard--activity"
             href="{{ activity_url }}"
-            {% if here == activity_url %}aria-current="page"{% endif %}
+            {% if here == activity_url %}aria-current="page"{% elsif page.collection == 'posts' %}aria-current="true"{% endif %}
           >
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2h11l5 5v15H4V2Zm11 2.5V8h3.5L15 4.5ZM8 11h8v2H8v-2Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"></path></svg></span>
             <span class="label">活動</span>
