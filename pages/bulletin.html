@@ -4,7 +4,7 @@ title: 広報
 section_page: true
 ---
 <section class="section-page club">
-  <h2 class="section-banner">広報</h2>
+  <header class="record-heading"><h1>広報</h1></header>
 
   {% assign issues = site.data.bulletins.issues | where: "published", true | sort: "number" | reverse %}
   <nav aria-label="広報の種類">
@@ -17,13 +17,13 @@ section_page: true
   </nav>
   <div class="sheets">
 <section id="personal"><h2>個人広報</h2><div class="grid">
-<article data-second="{{ '/assets/images/community/saki-back.webp' | relative_url }}"><button aria-label="日田市のさきを。を読む"><img src="{{ '/assets/images/community/saki-front.webp' | relative_url }}" alt="日田市のさきを。の表紙"></button><div><small>市政活動報告</small><h3>日田市のさきを。</h3><small>紙面のねらい</small><p>議会で何を問い、市や関係機関がどう動き、何が課題として残ったのか。教育・地域医療・防災の取組を、色分けした年表で追えるようにしました。</p><button class="read">表・裏を読む　›</button></div></article>
+<article data-second="{{ '/assets/images/community/saki-back.webp' | relative_url }}"><button aria-label="日田市のさきを。を読む"><img src="{{ '/assets/images/community/saki-front.webp' | relative_url }}" alt="日田市のさきを。の表紙"></button><div><small>市政活動報告</small><h3>日田市のさきを。</h3><button class="read">表・裏を読む　›</button></div><details open><summary>紙面のねらい</summary><p>議会で何を問い、市や関係機関がどう動き、何が課題として残ったのか。教育・地域医療・防災の取組を、色分けした年表で追えるようにしました。</p></details></article>
 
-<article data-second="{{ '/assets/images/community/report-back.webp' | relative_url }}"><button aria-label="地域での実践と市政活動を読む"><img src="{{ '/assets/images/community/report-front.webp' | relative_url }}" alt="地域での実践と市政活動の表紙"></button><div><small>市政活動報告 2023–2027</small><h3>地域での実践と市政活動</h3><small>紙面のねらい</small><p>子どもが新しいことに挑戦できる場を、地域でどうつくるか。育友会での実践と、議会で取り上げた４つの重点課題を分けて紹介しました。</p><button class="read">表・裏を読む　›</button></div></article>
+<article data-second="{{ '/assets/images/community/report-back.webp' | relative_url }}"><button aria-label="地域での実践と市政活動を読む"><img src="{{ '/assets/images/community/report-front.webp' | relative_url }}" alt="地域での実践と市政活動の表紙"></button><div><small>市政活動報告 2023–2027</small><h3>地域での実践と市政活動</h3><button class="read">表・裏を読む　›</button></div><details open><summary>紙面のねらい</summary><p>子どもが新しいことに挑戦できる場を、地域でどうつくるか。育友会での実践と、議会で取り上げた４つの重点課題を分けて紹介しました。</p></details></article>
 </div></section><section id="community"><h2>地域活動の広報物</h2><p>育友会や地域の活動で私が制作した広報物です。議員活動とは分けて紹介しています。</p><div class="grid">
-<article data-second="{{ '/assets/images/community/festa-back.webp' | relative_url }}"><button aria-label="遊んで学ぶ体験フェスタを読む"><img src="{{ '/assets/images/community/festa-front.webp' | relative_url }}" alt="遊んで学ぶ体験フェスタの表紙"></button><div><small>三和小学校育友会｜2026年11月</small><h3>遊んで学ぶ体験フェスタ</h3><small>企画のねらい</small><p>ゲームや外遊びを楽しみに来た子どもたちが、身を守る方法にも出会えるように。少林拳の防犯講座と、親子でネットの安全を学ぶ体験を組み込みました。</p><button class="read">表・裏を読む　›</button></div></article>
+<article data-second="{{ '/assets/images/community/festa-back.webp' | relative_url }}"><button aria-label="遊んで学ぶ体験フェスタを読む"><img src="{{ '/assets/images/community/festa-front.webp' | relative_url }}" alt="遊んで学ぶ体験フェスタの表紙"></button><div><small>三和小学校育友会｜2026年11月</small><h3>遊んで学ぶ体験フェスタ</h3><button class="read">表・裏を読む　›</button></div><details open><summary>企画のねらい</summary><p>ゲームや外遊びを楽しみに来た子どもたちが、身を守る方法にも出会えるように。少林拳の防犯講座と、親子でネットの安全を学ぶ体験を組み込みました。</p></details></article>
 
-<article data-second="{{ '/assets/pdf/community/miwa.pdf' | relative_url }}"><button aria-label="防災かわら版　三和を読む"><img src="{{ '/assets/images/community/miwa.jpg' | relative_url }}" alt="防災かわら版　三和の表紙"></button><div><small>三和小学校区｜地域防災</small><h3>防災かわら版　三和</h3><small>企画のねらい</small><p>水圧でドアが開きにくくなる体験と、避難所で使える広さを知る体験。避難する前と避難した後の両方を、親子で考えるきっかけにしました。</p><button class="read">紙面を読む　›</button></div></article>
+<article data-second="{{ '/assets/pdf/community/miwa.pdf' | relative_url }}"><button aria-label="防災かわら版　三和を読む"><img src="{{ '/assets/images/community/miwa.jpg' | relative_url }}" alt="防災かわら版　三和の表紙"></button><div><small>三和小学校区｜地域防災</small><h3>防災かわら版　三和</h3><button class="read">紙面を読む　›</button></div><details open><summary>企画のねらい</summary><p>水圧でドアが開きにくくなる体験と、避難所で使える広さを知る体験。避難する前と避難した後の両方を、親子で考えるきっかけにしました。</p></details></article>
 </div></section><div class="notice">紙面の制度や日程は制作当時のものです。掲載イベントは終了しています。</div>
 <dialog aria-labelledby="sheet-caption"><div id="sheet-caption"></div><div class="tools"><button id="sheet-prev">表面</button><button id="sheet-next">裏面</button><a download="防災かわら版三和.pdf">PDF保存</a><button id="sheet-zoom">拡大 ＋</button><button id="sheet-closeBtn">閉じる ×</button></div><div class="pane"><img alt=""></div></dialog>
 </div>
@@ -158,6 +158,7 @@ section_page: true
 html:has(.sheets dialog[open]),body:has(.sheets dialog[open]) {overflow:hidden}
 @media(max-width:520px){.club nav button{padding:6px 10px;font-size:13px}}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/activity-lists.css' | relative_url }}">
 <script>
 (() => {
   const filters = document.querySelectorAll('.club nav button');
