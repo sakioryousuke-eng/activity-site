@@ -1,8 +1,10 @@
 ---
 layout: default
+search_sections: {"lesson": "伸ばす教育 アクティブラーニング インストラクショナルデザイン", "develop-a-talent": "少年サッカー 陸上競技場 芝グラウンド", "safe-learning": "体験フェスタ"}
 title: 不登校・健全育成
 ---
 
+{% assign festa = site.posts | where: 'title', '遊んで学ぶ体験フェスタ！' | first %}
 {% assign priority_meta = site.data.priorities.priorities | where: "slug", "school-refusal-healthy-development" | first %}
 <article class="pr-detail child-priority">
   <nav class="pr-crumb" aria-label="パンくずリスト"><a href="{{ '/pages/priorities.html' | relative_url }}">重点課題</a><span aria-hidden="true">›</span>{{ priority_meta.title }}</nav>
@@ -10,12 +12,12 @@ title: 不登校・健全育成
     <div>
       <div class="pr-line"><b>重点 01</b><span>不登校・健全育成</span></div>
       <h1>学校に行かなくても、<wbr>一人じゃない。</h1>
-      <div class="pr-meta"><span>取組継続中</span><small>情報確認｜{{ priority_meta.information_checked }}時点</small></div>
+      <div class="pr-meta"><span>取組継続中</span><small>記録の基準　{{ priority_meta.information_checked }}時点</small></div>
     </div>
     <img src="{{ '/assets/images/priorities/mascot-formal-source.png' | relative_url }}" alt="">
   </header>
   <div>
-    <h2 class="pr-sub">4つのテーマ</h2>
+    <div class="policy-map" id="overview"><strong>人生を豊かにする教育の実現</strong></div>
     <nav class="pr-tiles" aria-label="4つの重点項目">
       <a href="#high-school-support" aria-label="高校生への不登校支援">
         <img src="{{ '/assets/images/priorities/highschool-support-source.png' | relative_url }}" alt="高校生への不登校支援">
@@ -40,10 +42,24 @@ title: 不登校・健全育成
 
   <div class="child-priority__idea"><span>孤立させない</span><b>→</b><span>入口を一緒に探す</span><b>→</b><span>安心して挑戦する</span><b>→</b><span>自分らしく社会とつながる</span></div>
 
-  <section class="child-priority__section child-priority__claim" id="high-school-support"><p class="child-priority__eyebrow"><b class="pr-num">01</b> 高校年代まで切れ目なく</p><h2>高校生への不登校支援</h2><p class="child-priority__lead">相談につなぐだけで終わらせず、その先の居場所・学び・就労・地域との関わりまで支えます。</p><p>日田市は地理的特性から県の支援が届きにくく、県が主に所管する高校生への不登校支援も手薄になりやすい地域です。高校生の不登校が長期化してひきこもりへ移行することを防ぐためにも、学校への復帰だけを唯一のゴールにせず、社会との接点を途切れさせない仕組みを求めます。</p></section>
-  <section class="child-priority__section child-priority__claim" id="restart-entrances"><p class="child-priority__eyebrow"><b class="pr-num">02</b> 選べる道を、見つけやすく</p><h2>再出発の入り口を増やす</h2><p class="child-priority__lead">進学、就労、居場所、地域活動。本人の個性や状態に応じた入り口を、一緒に探します。</p><p>再出発の入り口は一つではありません。自分一人では見つけにくいこともあるからこそ、選択肢を増やし、入りやすく、見つけやすくすることが必要です。相談窓口の利用数だけでなく、その後に本人が望む学びや社会参加へつながったかを確かめます。</p></section>
-  <section class="child-priority__section child-priority__claim" id="safe-learning"><p class="child-priority__eyebrow"><b class="pr-num">03</b> 大人が、わざわざ整える</p><h2>安心して学べる「当たり前」を守る</h2><p class="child-priority__lead">子どもが危険を感じず学びに専念できる環境は、大人が先回りして整え、見守ることで成り立ちます。</p><p>デジタル上の犯罪・トラブルや性的な被害など、子どもを取り巻く危険は変化しています。子ども側だけに注意を求めるのではなく、大人側が変化に合わせ、施設、放課後、デジタル環境を含めた危険を減らし、安全な環境をつくります。</p></section>
-  <section class="child-priority__section child-priority__claim" id="develop-a-talent"><p class="child-priority__eyebrow"><b class="pr-num">04</b> 好き・得意を人生の財産に</p><h2>一芸を育て、人生を豊かにする</h2><p class="child-priority__lead">好きなことを一芸として磨き、自信と個性、自分の人生を支える力に育てます。</p><p>音楽、スポーツ、ゲーム、絵など、心から好きになれるものとの出会いは、子どもへの大切なギフトです。一芸は、不登校からの再出発や自立、社会との接続にもつながります。この土地に生まれ育つ子どもが、自分らしく歩くきっかけを増やします。</p></section>
+  <section class="child-priority__section child-priority__claim" id="high-school-support"><p class="child-priority__eyebrow"><b class="pr-num">01</b> 高校年代まで切れ目なく</p><h2>高校生への不登校支援</h2><p class="child-priority__lead">相談につなぐだけで終わらせず、その先の居場所・学び・就労・地域との関わりまで支えます。</p><p>日田市は地理的特性から県の支援が届きにくく、県が主に所管する高校生への不登校支援も手薄になりやすい地域です。高校生の不登校が長期化してひきこもりへ移行することを防ぐためにも、学校への復帰だけを唯一のゴールにせず、社会との接点を途切れさせない仕組みを求めます。</p>
+<div class="policy-back"><a href="#overview">全体図へ ↑</a></div>
+</section>
+  <section class="child-priority__section child-priority__claim" id="restart-entrances"><p class="child-priority__eyebrow"><b class="pr-num">02</b> 選べる道を、見つけやすく</p><h2>再出発の入り口を増やす</h2><p class="child-priority__lead">進学、就労、居場所、地域活動。本人の個性や状態に応じた入り口を、一緒に探します。</p><p>再出発の入り口は一つではありません。自分一人では見つけにくいこともあるからこそ、選択肢を増やし、入りやすく、見つけやすくすることが必要です。相談窓口の利用数だけでなく、その後に本人が望む学びや社会参加へつながったかを確かめます。</p>
+<div class="policy-back"><a href="#overview">全体図へ ↑</a></div>
+</section>
+  <section class="child-priority__section child-priority__claim" id="safe-learning"><p class="child-priority__eyebrow"><b class="pr-num">03</b> 大人が、わざわざ整える</p><h2>安心して学べる「当たり前」を守る</h2><p class="child-priority__lead">子どもが危険を感じず学びに専念できる環境は、大人が先回りして整え、見守ることで成り立ちます。</p><p>デジタル上の犯罪・トラブルや性的な被害など、子どもを取り巻く危険は変化しています。子ども側だけに注意を求めるのではなく、大人側が変化に合わせ、施設、放課後、デジタル環境を含めた危険を減らし、安全な環境をつくります。</p>
+<div class="policy-box field"><strong>遊びの中で、身を守る方法を学ぶ</strong><p>2026年11月、三和小学校育友会の「遊んで学ぶ体験フェスタ」では、ゲームや外遊びをきっかけに、防犯講座やネットの安全を学ぶ体験に出会えるようにしました。地域での実践です。</p></div>
+
+<div class="policy-links"><a href="{{ '/pages/bulletin.html' | relative_url }}#sheet-festa">チラシ・企画意図 ↗</a>{% if festa %}<a href="{{ festa.url | relative_url }}">活動記録 ↗</a>{% endif %}</div>
+
+<div class="policy-back"><a href="#overview">全体図へ ↑</a></div>
+</section>
+  <section class="child-priority__section child-priority__claim" id="develop-a-talent"><p class="child-priority__eyebrow"><b class="pr-num">04</b> 好き・得意を人生の財産に</p><h2>一芸を育て、人生を豊かにする</h2><p class="child-priority__lead">好きなことを一芸として磨き、自信と個性、自分の人生を支える力に育てます。</p><p>音楽、スポーツ、ゲーム、絵など、心から好きになれるものとの出会いは、子どもへの大切なギフトです。一芸は、不登校からの再出発や自立、社会との接続にもつながります。この土地に生まれ育つ子どもが、自分らしく歩くきっかけを増やします。</p>
+<div class="policy-box next-step"><strong>日田で、好きなスポーツを続けるために</strong><p>陸上競技場の芝グラウンドは、少年サッカーの日常的な練習には使えないとの回答を受けています。私が想定するのは、試合や大会で年間10回程度利用することです。これは私が考える目安です。日常的な練習への開放を求めるものではなく、年間10回は市の確約ではありません。</p></div><p><b>2026年12月の市の答弁</b>　指定管理者と協議してきましたが、新たな利用には至っていません。市サッカー協会とは次年度の大会開催に向けて協議中で、小学生の利用拡大は芝の保護と安全管理を踏まえて検討すると答えました。</p><p>市長は、子どもが希望する活動を地域で続けられる環境が、子育て世帯の居住地選びにも関わるとの認識を示しました。施設の役割や利用実態、費用、老朽化、安全性を踏まえて市全体の中で優先順位を判断する方針です。</p><div class="policy-links"><a href="{{ '/assets/pdf/education-202612-minutes.pdf' | relative_url }}" data-modal="pdf">日田市議会｜施設整備・芝利用の答弁 ↗</a></div><div class="policy-box" id="lesson"><strong>「伸ばす教育」を、授業の中でどう形にするか</strong><p>私は、授業を組み立てる視点と、子どもが自ら学ぶ視点の両方が必要だと考えます。</p><p><b>インストラクショナルデザイン</b><br>どんな力を育てたいか。何ができたら成長したと分かるか。そこから学習方法や支援を考えます。</p><p><b>アクティブラーニング</b><br>子ども自身が考え、試し、仲間と話し合いながら考えを深めます。</p><p>例えば、理由を説明する力を育てたいとき。友だちに解き方を伝え、質問を受けて説明を練り直す。最初と最後の説明を比べれば、変化を本人も確かめられます。</p><p>日田市の授業でこの二つの視点がどのように取り入れられているかは、私自身まだ十分に確認できていません。</p></div><div class="policy-links"><a href="{{ '/pages/visits.html' | relative_url }}#visit-kaga">加賀市の授業 ↗</a><a href="{{ '/pages/visits.html' | relative_url }}#visit-takaishi">高石市の体験学習 ↗</a><a href="{{ '/pages/discussion-school.html' | relative_url }}">学校規模をめぐる議員間討議 ↗</a></div>
+
+<div class="policy-back"><a href="#overview">全体図へ ↑</a></div>
+</section>
 
   <section class="child-priority__section"><h2>現在地</h2><div class="child-priority__current">
     <article><p class="child-priority__label">確認できたこと</p><p>学校内外の相談、居場所、学びの選択肢について取組が進められています。</p></article>
@@ -59,6 +75,7 @@ title: 不登校・健全育成
     <li><time datetime="2025-06">2025年6月</time><h3>こども総合局（仮称）と高校生の不登校</h3><p>子ども支援の組織づくりと、高校年代への支援のあり方を確認。</p><div class="child-priority__links"><a href="{{ '/assets/pdf/child-highschool-202506.pdf' | relative_url }}" data-modal="pdf">要点資料</a><a href="{{ '/assets/pdf/child-highschool-202506-minutes.pdf' | relative_url }}" data-modal="pdf">議事録</a></div></li>
     <li><time datetime="2026-03">2026年3月</time><h3>小学生の放課後対策</h3><p>子どもが放課後を安全に過ごせる居場所と、その受け皿を確認。</p><div class="child-priority__links"><a href="{{ '/assets/pdf/afterschool-202603.pdf' | relative_url }}" data-modal="pdf">要点資料</a><a href="{{ '/assets/pdf/afterschool-202603-minutes.pdf' | relative_url }}" data-modal="pdf">議事録</a></div></li>
     <li><time datetime="2026-06">2026年6月</time><h3>高校生の不登校対応</h3><p>相談をゴールにせず、学び、進学、社会参加につなぐ支援を確認。</p><div class="child-priority__links"><a href="{{ '/assets/pdf/hutoukou-202606.pdf' | relative_url }}" data-modal="pdf">要点資料</a><a href="{{ '/assets/pdf/hutoukou-202606-minutes.pdf' | relative_url }}" data-modal="pdf">議事録</a></div></li>
+    <li><time datetime="2026-12">2026年12月</time><h3>教育環境整備の考えについて</h3><p>活動場所の確保と芝グラウンドの利用機会を確認。</p><div class="child-priority__links"><a href="{{ '/assets/pdf/education-202612.pdf' | relative_url }}" data-modal="pdf">要点資料 ↗</a><a href="{{ '/assets/pdf/education-202612-minutes.pdf' | relative_url }}" data-modal="pdf">議事録 ↗</a></div></li>
   </ol></section>
 
   <details class="child-priority__section child-priority__related"><summary><span>関連分野と補足資料</span><small>これまでの情報を見る</small></summary><p>不登校支援を中核に、居場所・体験、安全・生活環境、学び・デジタルの取組もあわせて確認しています。</p><div class="child-priority__related-grid">
@@ -68,8 +85,9 @@ title: 不登校・健全育成
   </div><p class="child-priority__all-questions"><a href="{{ '/pages/matrix.html' | relative_url }}">一般質問一覧で確認する →</a></p></details>
 
   <section class="child-priority__section child-priority__next"><h2>目指す先</h2><p>孤立させず、再出発の入口を一緒に探し、安心して挑戦できる環境と自分を支える一芸を育てる。子どもが自分らしく社会とつながり、自分の人生を歩ける日田を目指します。</p></section>
+  <!-- related-activities -->
   <section class="child-priority__section priority-activities" aria-labelledby="child-related-activities"><h2 id="child-related-activities">関連する活動</h2><div class="priority-activities__list">
-    {% assign related_activity_count = 0 %}{% for activity_post in site.posts %}{% assign related_slug = activity_post.priority %}{% unless related_slug %}{% assign related_slug = site.data.activity_relations.relations[activity_post.path] %}{% endunless %}{% if related_slug == 'school-refusal-healthy-development' %}<a class="priority-activities__item" href="{{ activity_post.url | relative_url }}"><time datetime="{{ activity_post.date | date_to_xmlschema }}">{{ activity_post.date | date: "%Y-%m-%d" }}</time><strong>{{ activity_post.title }}</strong><span aria-hidden="true">›</span></a>{% assign related_activity_count = related_activity_count | plus: 1 %}{% if related_activity_count == 3 %}{% break %}{% endif %}{% endif %}{% endfor %}{% if related_activity_count == 0 %}<p class="priority-activities__empty">関連づけ済みの活動はまだありません。</p>{% endif %}
+    {% assign related_activity_count = 0 %}{% for activity_post in site.posts %}{% if festa and activity_post.url == festa.url %}{% continue %}{% endif %}{% assign related_slug = activity_post.priority %}{% unless related_slug %}{% assign related_slug = site.data.activity_relations.relations[activity_post.path] %}{% endunless %}{% if related_slug == 'school-refusal-healthy-development' %}<a class="priority-activities__item" href="{{ activity_post.url | relative_url }}"><time datetime="{{ activity_post.date | date_to_xmlschema }}">{{ activity_post.date | date: "%Y-%m-%d" }}</time><strong>{{ activity_post.title }}</strong><span aria-hidden="true">›</span></a>{% assign related_activity_count = related_activity_count | plus: 1 %}{% if related_activity_count == 3 %}{% break %}{% endif %}{% endif %}{% endfor %}{% if related_activity_count == 0 %}<p class="priority-activities__empty">関連づけ済みの活動はまだありません。</p>{% endif %}
   </div><p class="priority-activities__more"><a href="{{ '/pages/activity.html' | relative_url }}?priority=school-refusal-healthy-development">関連する活動を見る →</a></p></section>
   <p class="child-priority__back"><a href="{{ '/pages/priorities.html' | relative_url }}">← 重点課題一覧に戻る</a></p>
 </article>
@@ -87,3 +105,4 @@ title: 不登校・健全育成
 @media(prefers-reduced-motion:reduce){.child-priority__policy-nav a{transition:none}}
 </style>
 <link rel="stylesheet" href="{{ '/assets/css/priorities.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/policy-map.css' | relative_url }}">

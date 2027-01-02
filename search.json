@@ -28,10 +28,15 @@ permalink: /search.json
 {%- assign priorities = site.data.priorities.priorities | default: empty_array -%}
 {%- for p in priorities -%}
   {%- assign priority_url = base | append: p.detail_url -%}
-  {%- capture priority_body -%}{{ p.detail | default: "" }} {{ p.status | default: "" }}{%- endcapture -%}
+  {%- assign priority_page = site.pages | where: "url", p.detail_url | first -%}
+  {%- capture priority_body -%}
+    {{ p.detail }} {{ p.status }}
+    {{ priority_page.content | split: '</nav>' | shift | join: ' ' | split: '<!-- related-activities -->' | first | strip_html | normalize_whitespace }}
+  {%- endcapture -%}
   {%- unless first -%},{%- endunless -%}
   {
     "type": "priority",
+    "sections": {{ priority_page.search_sections | jsonify }},
     "title": {{ p.title | default: "" | jsonify }},
     "url": {{ priority_url | jsonify }},
     "detail_url": {{ p.detail_url | default: "" | jsonify }},
@@ -41,7 +46,7 @@ permalink: /search.json
     "tags": ["重点課題"],
     "categories": ["重点課題"],
     "excerpt": {{ p.detail | default: "" | strip_html | strip_newlines | truncate: 180 | jsonify }},
-    "content": {{ priority_body | strip_html | strip_newlines | jsonify }},
+    "content": {{ priority_body | strip_html | normalize_whitespace | jsonify }},
     "pdf": "",
     "image": null
   }
@@ -127,6 +132,7 @@ permalink: /search.json
     {%- unless first -%},{%- endunless -%}
     {
       "type": "promise",
+    "sections": {{ detail.search_sections | jsonify }},
       "title": {% if p.id == 4 %}"市民の声"{% else %}{{ p.title | default: "" | jsonify }}{% endif %},
       "url": {{ promise_url | jsonify }},
       "date": "",
@@ -248,7 +254,7 @@ permalink: /search.json
     {%- assign place = heading | split: '<small>' | last | split: '</small>' | first -%}
     {%- assign month = '' -%}
     {%- if heading contains '<time>' -%}
-      {%- assign month = heading | split: '<time>' | last | split: '</time>' | first -%}
+      {%- assign month = heading | split: '<time>' | last | split: '</time>' | first | split: "月" | first | append: "月" -%}
     {%- endif -%}
     ,{
       "type":"visit","title":{{ title | jsonify }},

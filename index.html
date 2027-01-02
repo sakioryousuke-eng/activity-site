@@ -2,6 +2,7 @@
 layout: default
 permalink: /
 home_cover: true
+last_update: "2027-01-01"
 ---
 
 {% assign latest_post = site.posts | sort: "date" | reverse | first %}
@@ -38,6 +39,7 @@ home_cover: true
   <a style="--ink:#347548" href="{{ '/pages/priorities/community-healthcare.html' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 2H16V8H22V16H16V22H8V16H2V8H8Z"/></svg>地域医療</a>
   <a style="--ink:#325da0" href="{{ '/pages/priorities/disaster-prevention.html' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 4L12 1L22 4V12L19 18L12 23L5 18L2 12ZM6 11L11 16L18 8L16 6L11 12L8 9Z"/></svg>防災・避難所環境</a></div></section></div>
 
+<p style="text-align:right;color:#675b71;font-size:13px">最終更新　{{ page.last_update | date: "%Y年%-m月" }}</p>
 <style>
 .book .profile{row-gap:16px;padding-bottom:16px}
 .profile .home-profile__latest{grid-column:1/-1;margin:0;padding:8px 18px 8px 8px;grid-template-columns:106px minmax(0,1fr) auto;grid-template-areas:"pic label date" "pic title action" "pic desc action";gap:1px 16px;align-items:center;animation:home-latest-reveal .22s ease-out 1.78s both}

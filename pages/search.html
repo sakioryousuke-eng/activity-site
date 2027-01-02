@@ -602,7 +602,10 @@ permalink: /pages/search.html
   function renderResult(item, tokens) {
     const type = resultType(item);
     const typeLabel = FILTER_LABELS[type] || "情報";
-    const pageUrl = normalizeUrl(item.url);
+    const section = Object.entries(item.sections || {}).find(([, terms]) =>
+      tokens.some(token => normalizeText(terms).split(" ").includes(token))
+    );
+    const pageUrl = normalizeUrl(item.url) + (section ? "#" + section[0] : "");
     const pdfUrl = normalizeUrl(item.pdf);
     const imageUrl = normalizeUrl(item.image);
     const title = String(item.title || "無題");
